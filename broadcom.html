@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>브로드컴(AVGO) 기업분석 보고서 | FY2026 결산 심층 리포트</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-default: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #1e293b;
+      --text-body: #334155;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --accent: #0284c7;
+      --accent-bg: #f0f9ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --info: #2563eb;
+      --info-bg: #eff6ff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --lavender-bg: rgba(245, 243, 255, 0.95);
+      --lavender-border: rgba(216, 180, 254, 0.8);
+      --purple-950: #3b0764;
+      --purple-900: #581c87;
+      --purple-800: #6b21a8;
+      --purple-700: #7e22ce;
+      --purple-100: #f3e8ff;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    /* Type B Standard Lavender Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 56px;
+      background-color: var(--lavender-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #ddd6fe;
+    }
+    .header-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #f3e8ff;
+      color: #581c87;
+      border: 1px solid rgba(216, 180, 254, 0.9);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .home-btn:hover { background-color: #e9d5ff; }
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #3b0764;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: #f3e8ff;
+      color: #6b21a8;
+      white-space: nowrap;
+    }
+    .header-meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: #7e22ce;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .report-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .sub-card {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .kpi-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+    .kpi-card.accent { border-top-color: var(--accent); }
+    .kpi-card.success { border-top-color: var(--success); }
+    .kpi-card.warning { border-top-color: var(--warning); }
+    .kpi-card.info { border-top-color: var(--info); }
+
+    /* Permanent 15px Body / Description Typography Standard */
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-body);
+      margin: 0;
+    }
+    .card-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-body);
+      margin: 0 0 18px 0;
+    }
+    .insight-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    /* Section Heading */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--border-default);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background-color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .section-source {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .sub-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      margin: 22px 0 12px 0;
+    }
+
+    /* TOC Anchor Bar */
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 12px 16px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: #f8fafc;
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover {
+      background-color: var(--primary-bg);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .tag-navy { background-color: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; }
+    .tag-sky { background-color: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+    .tag-green { background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .tag-amber { background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .tag-red { background-color: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .tag-slate { background-color: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    /* Callout Insight Boxes */
+    .insight-box {
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--info);
+      background-color: var(--info-bg);
+    }
+    .insight-box.success {
+      border-color: #a7f3d0;
+      border-left-color: var(--success);
+      background-color: var(--success-bg);
+    }
+    .insight-box.warning {
+      border-color: #fde68a;
+      border-left-color: var(--warning);
+      background-color: var(--warning-bg);
+    }
+    .insight-box.danger {
+      border-color: #fecaca;
+      border-left-color: var(--danger);
+      background-color: var(--danger-bg);
+    }
+    .insight-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .insight-box.success .insight-label { color: #047857; }
+    .insight-box.warning .insight-label { color: #b45309; }
+    .insight-box.danger .insight-label { color: #b91c1c; }
+
+    /* Financial Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+    table.fin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      min-width: 680px;
+    }
+    table.fin-table thead th {
+      background-color: #f8fafc;
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.fin-table thead th.num,
+    table.fin-table tbody td.num,
+    table.fin-table tfoot td.num {
+      text-align: right;
+    }
+    table.fin-table thead th.center,
+    table.fin-table tbody td.center {
+      text-align: center;
+    }
+    table.fin-table tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-default);
+      color: var(--text-body);
+      vertical-align: top;
+    }
+    table.fin-table tbody tr:last-child td { border-bottom: none; }
+    table.fin-table tbody tr:hover { background-color: #f8fafc; }
+    table.fin-table tbody tr.row-highlight {
+      background-color: #eff6ff;
+      font-weight: 700;
+    }
+    table.fin-table tbody tr.row-highlight td { color: var(--primary); }
+    table.fin-table tbody tr.row-sub td:first-child { padding-left: 26px; color: var(--text-secondary); }
+    table.fin-table tbody tr.row-total {
+      background-color: #f1f5f9;
+      font-weight: 800;
+      border-top: 2px solid var(--border-strong);
+    }
+    table.fin-table tbody tr.row-total td { color: var(--text-primary); }
+    .val-pos { color: #059669; font-weight: 700; }
+    .val-neg { color: #dc2626; font-weight: 700; }
+    .val-navy { color: #1e3a8a; font-weight: 700; }
+    .val-muted { color: #64748b; }
+
+    /* Chart Container */
+    .chart-panel {
+      background-color: #ffffff;
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .chart-box {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+    .chart-box.tall { height: 340px; }
+    .chart-box.short { height: 250px; }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+    }
+    .diagram-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Score Bar */
+    .score-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .score-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--primary);
+    }
+
+    /* Grid utilities */
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-asymmetric {
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      gap: 20px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-strong);
+      margin-top: 32px;
+      padding: 20px 0 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1120px) {
+      .grid-kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-asymmetric { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .header-meta, .header-badge { display: none; }
+      .grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+    @media print {
+      .site-header { position: static; }
+      .toc-bar { display: none; }
+      .card { break-inside: avoid; box-shadow: none; border-color: #cbd5e1; }
+      body { background-color: #ffffff; }
+    }
+
+    /* XPU Interactive Memo Tooltip */
+    .xpu-term {
+      border-bottom: 1.5px dotted #0284c7;
+      cursor: help;
+      transition: background-color 0.15s ease;
+      border-radius: 2px;
+    }
+    .xpu-term:hover,
+    .xpu-term:focus {
+      background-color: #fef3c7;
+      outline: none;
+    }
+    svg tspan.xpu-term {
+      cursor: help;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+    #xpu-memo-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      max-width: 340px;
+      padding: 10px 14px;
+      background-color: #fffbeb;
+      color: #1e293b;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.55;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      word-break: keep-all;
+    }
+    #xpu-memo-tooltip.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #xpu-memo-tooltip .memo-title {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #b45309;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+    @media print {
+      #xpu-memo-tooltip { display: none !important; }
+      .xpu-term { border-bottom: none; }
+      svg tspan.xpu-term { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Standard Type B Soft Lavender Header (Height 56px) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" class="home-btn">← 메인화면</a>
+        <span class="header-title">브로드컴 (Broadcom Inc. | AVGO) 기업분석 보고서</span>
+        <span class="header-badge">반도체 · 인프라 SW</span>
+      </div>
+      <div class="header-meta">NASDAQ: AVGO | FY2026 결산 기준 (2026.11.01) | 작성일 2027.01.02</div>
+    </div>
+  </header>
+
+  <main class="report-container">
+
+    <!-- Executive Summary Hero Card -->
+    <section class="card" style="border-top: 4px solid #1e3a8a;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:16px;">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <span class="tag tag-navy">글로벌 반도체 심층 리포트</span>
+            <span class="tag tag-sky">SEC Form 10-K FY2026 반영</span>
+            <span class="tag tag-green">AI XPU · 오픈 이더넷 · VMware</span>
+            <span class="tag tag-slate">기준 환율 1 USD = 1,330.94 KRW</span>
+          </div>
+          <h1 style="font-size:28px; font-weight:800; color:#1e293b; letter-spacing:-0.025em; margin:0;">
+            연 매출 1,065억 달러 돌파: AI 커스텀 실리콘과 고마진 소프트웨어의 이중 해자
+          </h1>
+        </div>
+        <div style="text-align:right; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 16px; min-width:210px;">
+          <div style="font-size:11px; font-weight:700; color:#64748b;">주가 / 시가총액 (2026.12 말 기준)</div>
+          <div style="font-size:20px; font-weight:800; color:#1e3a8a; font-variant-numeric:tabular-nums;">~$387.0 <span style="font-size:13px; color:#475569;">(약 51.5만원)</span></div>
+          <div style="font-size:12px; color:#475569; font-variant-numeric:tabular-nums;">시총 ~$1.86T (약 2,476조원) | Trailing PER ~42배</div>
+        </div>
+      </div>
+
+      <p class="hero-desc" style="margin-bottom:20px;">
+        브로드컴(Broadcom Inc., NASDAQ: AVGO)은 60년 이상의 AT&amp;T 벨연구소·HP·Broadcom·VMware 기술 유산을 결합해
+        <strong>FY2026(2026년 11월 1일 결산) 연결 매출 1,065.3억 달러(+66.8% YoY, 약 141.8조 원)</strong>를 기록하며 글로벌 반도체·인프라 소프트웨어 사상 최초로 ‘연 매출 1,000억 달러 복합 인프라 기업’ 반열에 진입했습니다.
+        하이퍼스케일러 및 프론티어 AI 랩(Google, Meta, OpenAI, Anthropic)의 <strong>맞춤형 AI 가속기(XPU)</strong>와 세계 시장 약 90%를 점유한 <strong>데이터센터 이더넷 스위칭 실리콘</strong>이 AI 반도체 매출 582억 달러(+191.0% YoY, 전체 매출의 54.6%)를 견인했으며,
+        VMware 기반 <strong>인프라 소프트웨어(매출 316.3억 달러, 부문 영업이익률 81.3%)</strong>가 변동성 낮은 현금흐름(FCF 452.8억 달러, 마진 42.5%)을 뒷받침하고 있습니다.
+        본 보고서는 <strong>주요 매출 제품·비율, GAAP/Non-GAAP 영업이익률, 글로벌 경쟁력, 경쟁기업 구도, 매출 연동 변수, 재무·리스크 포렌식</strong>을 SEC EDGAR 공식 공시 원천 수치로 정밀 해부합니다.
+      </p>
+
+      <!-- 6-Column KPI Strip -->
+      <div class="grid-kpi">
+        <div class="kpi-card">
+          <div class="kpi-label">FY2026 총매출</div>
+          <div class="kpi-value">$106.53B</div>
+          <div class="kpi-sub"><span class="val-pos">+66.8% YoY</span> · 약 141.8조원</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-label">AI 반도체 매출</div>
+          <div class="kpi-value">$58.20B</div>
+          <div class="kpi-sub"><span class="val-pos">+191.0% YoY</span> · 비중 54.6%</div>
+        </div>
+        <div class="kpi-card success">
+          <div class="kpi-label">Non-GAAP 영업이익률</div>
+          <div class="kpi-value">67.0%</div>
+          <div class="kpi-sub">이익 $71.40B · <span class="val-pos">+1.3%p YoY</span></div>
+        </div>
+        <div class="kpi-card warning">
+          <div class="kpi-label">GAAP 영업이익률</div>
+          <div class="kpi-value">51.4%</div>
+          <div class="kpi-sub">이익 $54.74B · <span class="val-pos">+11.5%p YoY</span></div>
+        </div>
+        <div class="kpi-card info">
+          <div class="kpi-label">잉여현금흐름 (FCF)</div>
+          <div class="kpi-value">$45.28B</div>
+          <div class="kpi-sub">매출 대비 42.5% · 약 60.3조원</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">잔여이행의무 (RPO)</div>
+          <div class="kpi-value">$186.0B</div>
+          <div class="kpi-sub">향후 12개월 약 35% 인식 예정</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- In-Page Quick Navigation -->
+    <nav class="toc-bar" aria-label="보고서 목차">
+      <a href="#sec-01" class="toc-link">01. 주요 매출 제품 및 비율</a>
+      <a href="#sec-02" class="toc-link">02. 영업이익률(GAAP/Non-GAAP)</a>
+      <a href="#sec-03" class="toc-link">03. 글로벌 경쟁력 및 해자</a>
+      <a href="#sec-04" class="toc-link">04. 경쟁기업 구도 비교</a>
+      <a href="#sec-05" class="toc-link">05. 제품별 매출 연동 변수</a>
+      <a href="#sec-06" class="toc-link">06. 재무 포렌식 및 핵심 리스크</a>
+    </nav>
+
+    <!-- ==================== SECTION 01 ==================== -->
+    <section id="sec-01" class="card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">SECTION 01</span>
+          <h2 class="section-title">기업 개요 및 주요 매출 제품·비율 해부</h2>
+        </div>
+        <div class="section-source">출처: SEC EDGAR Broadcom FY2026 Form 10-K (2026.12.16), Q4 FY2026 실적발표 (2026.12.09)</div>
+      </div>
+
+      <p class="card-desc">
+        브로드컴은 핵심 제조 공정을 TSMC 등 외부 파운드리에 위탁하고 자체 팹은 FBAR 무선 필터 등 특수 공정으로 최소화하는 <strong>고효율 하이브리드 팹리스(Fabless-Hybrid) 모델</strong>을 운영합니다.
+        2026년 11월 기준 전 세계 임직원 약 <strong>31,000명(북미 48%, 아시아 37%, EMEA 15%) 중 58%가 R&amp;D 인력</strong>이며, 유형자산 투자(CapEx)는 매출 대비 <strong>1.84%($1.96B)</strong>에 불과합니다.
+        FY2026 매출 구성은 <strong>반도체 솔루션 70.3%($74.90B)</strong>와 <strong>인프라 소프트웨어 29.7%($31.63B)</strong>로 양분되며, 특히 반도체 내 <strong>AI 부문이 FY2023 11.7% 비중에서 FY2026 54.6%(반도체 내 77.7%)</strong>로 기업 정체성을 근본적으로 재편했습니다.
+      </p>
+
+      <!-- Charts Row 1 -->
+      <div class="grid-asymmetric" style="margin-bottom:22px;">
+        <div class="chart-panel">
+          <div class="chart-title">FY2026 세부 매출 비중 구성 ($106.53B)</div>
+          <div class="chart-subtitle">공식 부문 실적 + 경영진 발표 AI 내 XPU/네트워킹 배분(약 75:25) 기준</div>
+          <div class="chart-box">
+            <canvas id="chartRevenueDonut"></canvas>
+          </div>
+          <div class="meta-note">
+            주: Custom AI XPU($43.65B 추정) 및 AI 네트워킹($14.55B 추정)은 회사 발표 ‘AI 총매출 $58.2B 내 약 75%/25% 비중’ 기반 배분치입니다.
+          </div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title">FY2023–FY2026 부문별 · AI/비AI 매출 성장 추이 ($B)</div>
+          <div class="chart-subtitle">3년 총매출 CAGR +43.8% | AI 반도체 CAGR +140.2% | 인프라 SW CAGR +60.6%</div>
+          <div class="chart-box">
+            <canvas id="chartRevenueStack"></canvas>
+          </div>
+          <div class="meta-note">
+            주: FY2024부터 VMware(2023.11.22 인수 완료) 실적이 인프라 소프트웨어 부문에 온기(약 11개월) 반영되었습니다.
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">1-1. 사업부문 및 세부 제품 라인업별 매출·비율 매트릭스</h3>
+      <div class="table-wrap">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>사업부문 / 세부 제품군</th>
+              <th>핵심 제품 및 대표 라인업</th>
+              <th class="num">FY2024 ($M)</th>
+              <th class="num">FY2025 ($M)</th>
+              <th class="num">FY2026 ($M)</th>
+              <th class="num">FY2026 비중</th>
+              <th class="num">YoY 성장률</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>반도체 솔루션 (Semiconductor Solutions)</td>
+              <td>AI·네트워킹·무선·브로드밴드·서버·산업용</td>
+              <td class="num">30,096</td>
+              <td class="num">36,858</td>
+              <td class="num">74,897</td>
+              <td class="num">70.3%</td>
+              <td class="num val-pos">+103.2%</td>
+            </tr>
+            <tr class="row-sub">
+              <td>AI 반도체 합계 (AI Semiconductors)*</td>
+              <td>커스텀 AI 가속기(XPU) + AI 이더넷/광 부품</td>
+              <td class="num">12,200</td>
+              <td class="num">20,000</td>
+              <td class="num">58,200</td>
+              <td class="num">54.6%</td>
+              <td class="num val-pos">+191.0%</td>
+            </tr>
+            <tr class="row-sub">
+              <td style="padding-left:40px;">- 커스텀 AI 가속기 (Custom XPU)**</td>
+              <td>Google TPU, Meta MTIA, 프론티어 랩 XPU/랙</td>
+              <td class="num val-muted">별도 미공시</td>
+              <td class="num val-muted">별도 미공시</td>
+              <td class="num">~43,650</td>
+              <td class="num">~41.0%</td>
+              <td class="num val-pos">고속 급증</td>
+            </tr>
+            <tr class="row-sub">
+              <td style="padding-left:40px;">- AI 네트워킹·인터커넥트**</td>
+              <td>Tomahawk 5/6, Jericho4, Thor NIC, PCIe/광</td>
+              <td class="num val-muted">별도 미공시</td>
+              <td class="num val-muted">별도 미공시</td>
+              <td class="num">~14,550</td>
+              <td class="num">~13.7%</td>
+              <td class="num val-pos">고속 급증</td>
+            </tr>
+            <tr class="row-sub">
+              <td>비AI 반도체 합계 (Non-AI Semiconductors)*</td>
+              <td>아래 5대 전통 시장 합산 (10-K 개별 비중 미공시)</td>
+              <td class="num">17,896</td>
+              <td class="num">16,858</td>
+              <td class="num">16,697</td>
+              <td class="num">15.7%</td>
+              <td class="num val-neg">-1.0%</td>
+            </tr>
+            <tr class="row-sub">
+              <td style="padding-left:40px;">- 무선(Wireless) / 브로드밴드 / 서버·스토리지 / 비AI 네트워킹 / 산업용</td>
+              <td>FBAR RF 필터(Apple 등), PON/DOCSIS, HBA/RAID/SAS, 캠퍼스 스위치, 광절연체</td>
+              <td colspan="5" class="center val-muted" style="font-size:12.5px;">
+                Form 10-K는 비AI 내 5개 세부 품목별 금액을 분리 공시하지 않음 (Q4 FY2026 비AI $4.3B: 서버·스토리지·엔터프라이즈 네트워킹 성장 vs 무선·브로드밴드 약세)
+              </td>
+            </tr>
+            <tr class="row-highlight">
+              <td>인프라 소프트웨어 (Infrastructure Software)</td>
+              <td>VMware VCF, CA 메인프레임, Symantec 보안, Brocade</td>
+              <td class="num">21,478</td>
+              <td class="num">27,029</td>
+              <td class="num">31,634</td>
+              <td class="num">29.7%</td>
+              <td class="num val-pos">+17.0%</td>
+            </tr>
+            <tr class="row-total">
+              <td>연결 총매출 (Total Net Revenue)</td>
+              <td>FY2026 원화 환산 약 141.8조원</td>
+              <td class="num">51,574</td>
+              <td class="num">63,887</td>
+              <td class="num">106,531</td>
+              <td class="num">100.0%</td>
+              <td class="num val-pos">+66.8%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="meta-note">
+        * AI 반도체 합계는 실적발표 분기 공개치(FY2026: Q1 $8.4B + Q2 $10.8B + Q3 $16.7B + Q4 $22.3B = $58.2B) 기준이며, 비AI 합계는 공식 반도체 매출에서 AI 매출을 차감한 값입니다.
+        ** Custom XPU와 AI 네트워킹 수치는 FY2026 실적발표 및 컨퍼런스 콜에서 언급된 약 75:25 구성비를 적용한 추정치입니다.
+      </div>
+
+      <h3 class="sub-heading">1-2. 커스텀 AI XPU(구글 TPU · 메타 MTIA) 설계·제조 3자 분업 구조</h3>
+      <p class="card-desc">
+        브로드컴은 구글 TPU나 메타 MTIA를 <strong>혼자 단독 설계하거나 직접 제조하지 않습니다.</strong>
+        구글·메타가 자사 AI 워크로드에 맞춘 <strong>핵심 연산 구조(칩의 두뇌 설계안과 요구 사양)</strong>를 직접 만들어 전달하면,
+        브로드컴이 여기에 <strong>초고속 통신 IP(SerDes)·네트워킹·HBM 연결·물리적 배선과 패키징 설계</strong>를 입혀 완성 도면을 만들고,
+        실제 웨이퍼 생산과 첨단 패키징(CoWoS)은 <strong>TSMC에 위탁해 완성품을 고객사에 납품하는 3자 분업 구조</strong>입니다.
+      </p>
+
+      <!-- 100% Korean SVG Workflow Diagram: Google/Meta -> Broadcom -> TSMC -> Delivery -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="구글 TPU와 메타 MTIA 설계 제조 납품 3자 분업 흐름도">
+          <defs>
+            <marker id="arrowXpu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+            </marker>
+            <marker id="arrowXpuSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+            </marker>
+            <marker id="arrowXpuGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+          </defs>
+          <rect x="8" y="8" width="944" height="206" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="480" y="31" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">커스텀 AI 가속기(XPU) 공동 설계 · 위탁 제조 · 턴키 납품 흐름</text>
+
+          <!-- Step 1: Google / Meta -->
+          <rect x="24" y="50" width="204" height="110" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+          <rect x="24" y="50" width="204" height="26" rx="7" fill="#059669"/>
+          <text x="126" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1단계. 구글 · 메타 (고객사)</text>
+          <text x="126" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">핵심 연산 아키텍처 설계</text>
+          <text x="36" y="112" font-size="10.8" fill="#334155">· TPU · MTIA 두뇌 구조 정의</text>
+          <text x="36" y="129" font-size="10.8" fill="#334155">· AI 워크로드·SW 생태계 설계</text>
+          <text x="36" y="146" font-size="10.5" fill="#64748b">비유: 건축주 (기본 설계)</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="228" y1="105" x2="258" y2="105" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrowXpu)"/>
+          <text x="243" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">사양 전달</text>
+
+          <!-- Step 2: Broadcom Design -->
+          <rect x="262" y="50" width="212" height="110" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+          <rect x="262" y="50" width="212" height="26" rx="7" fill="#1e3a8a"/>
+          <text x="368" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2단계. 브로드컴 (ASIC 파트너)</text>
+          <text x="368" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">물리 설계 · 핵심 IP 통합</text>
+          <text x="274" y="112" font-size="10.8" fill="#334155">· 배선·전력·타이밍 도면 완성</text>
+          <text x="274" y="129" font-size="10.8" fill="#334155">· SerDes·네트워킹·HBM 연결</text>
+          <text x="274" y="146" font-size="10.5" fill="#475569">비유: 실시설계 + 총괄 시공사</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="474" y1="105" x2="504" y2="105" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arrowXpuSky)"/>
+          <text x="489" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">제조 위탁</text>
+
+          <!-- Step 3: TSMC -->
+          <rect x="508" y="50" width="204" height="110" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+          <rect x="508" y="50" width="204" height="26" rx="7" fill="#0284c7"/>
+          <text x="610" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3단계. TSMC (파운드리)</text>
+          <text x="610" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">실제 제조 · 첨단 패키징</text>
+          <text x="520" y="112" font-size="10.8" fill="#334155">· 3nm 등 선단 웨이퍼 생산</text>
+          <text x="520" y="129" font-size="10.8" fill="#334155">· CoWoS (로직 다이 + HBM 결합)</text>
+          <text x="520" y="146" font-size="10.5" fill="#64748b">비유: 실제 생산·조립 대형 공장</text>
+
+          <!-- Arrow 3->4 -->
+          <line x1="712" y1="105" x2="742" y2="105" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrowXpu)"/>
+          <text x="727" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">칩 조달</text>
+
+          <!-- Step 4: Turnkey Delivery -->
+          <rect x="746" y="50" width="190" height="110" rx="8" fill="#f5f3ff" stroke="#6b21a8" stroke-width="1.8"/>
+          <rect x="746" y="50" width="190" height="26" rx="7" fill="#6b21a8"/>
+          <text x="841" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">4단계. 브로드컴 → 고객사</text>
+          <text x="841" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#581c87">완제품 턴키 공급 · 정산</text>
+          <text x="758" y="112" font-size="10.8" fill="#334155">· 검증 완료 칩 · HBM 모듈</text>
+          <text x="758" y="129" font-size="10.8" fill="#334155">· 일부 AI 서버 랙 단위 납품</text>
+          <text x="758" y="146" font-size="10.5" fill="#475569">→ Custom XPU 매출 인식</text>
+
+          <!-- Bottom Note Bar: MediaTek Dual Sourcing + FBAR Fab -->
+          <rect x="24" y="172" width="912" height="30" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+          <text x="480" y="191" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">
+            참고: 구글은 수요 급증·공급망 다변화를 위해 일부 TPU 라인(추론·파생 모델 등)에 미디어텍(MediaTek)을 병행 활용 중 | 브로드컴 자체 팹은 FBAR 무선 필터 등 특수 공정에 한정
+          </text>
+        </svg>
+        <div class="diagram-caption">그림 1. 브로드컴 커스텀 AI XPU(구글 TPU · 메타 MTIA) 3자 분업 구조 및 턴키 공급 프로세스</div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>주체</th>
+              <th>핵심 역할</th>
+              <th>세부 수행 업무</th>
+              <th class="center">이해하기 쉬운 비유</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>구글 · 메타</strong><br><span class="val-muted" style="font-size:12px;">(고객사)</span></td>
+              <td><strong>아키텍처(프런트엔드) 설계</strong></td>
+              <td>자사 AI 워크로드에 맞춘 연산 구조(TPU·MTIA) 정의, 명령어 체계 및 소프트웨어 생태계 설계 후 사양 전달</td>
+              <td class="center"><span class="tag tag-green">건축주 (기본 설계)</span></td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>브로드컴</strong><br><span class="val-muted" style="font-size:12px;">(커스텀 ASIC 파트너)</span></td>
+              <td><strong>물리 설계(백엔드) · IP 통합 · 공급망 총괄</strong></td>
+              <td>고객 설계를 실제 제조 가능한 도면(테이프아웃)으로 구현(배선·전력·타이밍 최적화), 초고속 <strong>SerDes·네트워킹 IP</strong> 통합, HBM·패키징 설계 및 TSMC 캐파 예약·조달, 완제품(모듈·일부 랙) 납품</td>
+              <td class="center"><span class="tag tag-navy">실시설계 + 총괄 시공사</span></td>
+            </tr>
+            <tr>
+              <td><strong>TSMC</strong><br><span class="val-muted" style="font-size:12px;">(파운드리)</span></td>
+              <td><strong>실제 제조 · 첨단 패키징</strong></td>
+              <td>3nm 등 선단 웨이퍼 위탁 생산 및 <strong>CoWoS</strong> 첨단 패키징(로직 다이 + HBM 적층 결합) 수행</td>
+              <td class="center"><span class="tag tag-sky">대형 공장 (생산·조립)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-box warning" style="margin-top:0; margin-bottom:22px;">
+        <div class="insight-label">핵심 요약 및 체크포인트 | 팹리스 정체성과 공급망 이원화</div>
+        <p class="insight-desc">
+          쉽게 정리하면 <strong>“구글·메타가 요구하는 핵심 연산 구조 위에 브로드컴이 통신·물리 설계를 입혀 도면을 완성하고, TSMC에 제조와 CoWoS 패키징을 맡겨 완제품을 납품하는 구조”</strong>입니다.
+          브로드컴은 공장이 없는 팹리스이므로 직접 제조하는 자체 팹은 스마트폰용 <strong>FBAR 무선 필터</strong> 등 특수 공정에만 한정됩니다.
+          한편 브로드컴이 여전히 핵심·최상위 TPU의 주력 파트너이나, 구글은 공급망 다변화를 위해 일부 TPU 라인(추론용·차세대 파생 모델 등)에 <strong>미디어텍(MediaTek)</strong>을 듀얼소싱 파트너로 병행 활용하고 있습니다.
+        </p>
+      </div>
+
+      <!-- Quarterly AI & Geographic Row -->
+      <div class="grid-2" style="margin-top:22px;">
+        <div class="chart-panel">
+          <div class="chart-title">FY2026 분기별 AI 반도체 매출 폭발 및 Q1 FY2027 가이던스</div>
+          <div class="chart-subtitle">분기 평균 QoQ +38.9% (기하평균 +38.5%) — Q1 FY2027 AI 매출 가이던스 $26.0B (전사 $38.7B)</div>
+          <div class="chart-box short">
+            <canvas id="chartAiQuarterly"></canvas>
+          </div>
+          <div class="meta-note">
+            Q4 FY2026 단분기 AI 매출($22.3B)만으로 전사 매출($35.44B)의 62.9%를 차지하며 YoY +245% 성장했습니다.
+          </div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title">FY2026 지역별 매출 구성 (출하·청구지 기준, 10-K)</div>
+          <div class="chart-subtitle">대만(24.2%) · 싱가포르(20.6%) 비중은 실제 최종 수요가 아닌 유통/OEM 물류 거점 반영</div>
+          <div class="chart-box short">
+            <canvas id="chartGeoBar"></canvas>
+          </div>
+          <div class="meta-note">
+            실제 최종 고객은 미국 빅테크 비중이 압도적이나, WT Microelectronics 등 아시아 유통사·OEM(Foxconn, ASE 등) 경유로 인해 대만·싱가포르 매출로 집계됩니다. 중국(홍콩 포함) 비중은 13.6%($14.47B)입니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">핵심 인사이트 | 사업 포트폴리오의 구조적 전환</div>
+        <p class="insight-desc">
+          불과 3년 전인 FY2023에는 전통 반도체(무선·네트워킹·브로드밴드·스토리지)가 전체 매출의 67.0%를 차지하던 ‘다변화 반도체 복합기업’이었습니다.
+          그러나 FY2026 현재 <strong>AI 반도체(54.6%)와 VMware 중심 인프라 SW(29.7%) 두 축이 전체 매출의 84.3%</strong>를 형성하며, 비AI 반도체(15.7%)는 안정적 캐시카우이자 애플 FBAR 등 고마진 방어축으로 역할이 재정의되었습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02 ==================== -->
+    <section id="sec-02" class="card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">SECTION 02</span>
+          <h2 class="section-title">영업이익률(OPM) 정밀 분석 — GAAP vs Non-GAAP</h2>
+        </div>
+        <div class="section-source">출처: SEC EDGAR Broadcom FY2026 Form 10-K (Item 7, Segment Note)</div>
+      </div>
+
+      <p class="card-desc">
+        브로드컴은 글로벌 초대형 반도체 기업 가운데 <strong>가장 극단적인 영업레버리지와 수익성</strong>을 보여주는 기업입니다.
+        다만 대형 M&amp;A(VMware $69B 등)에 따른 무형자산 상각비($7.95B)와 주식보상비용($8.33B)을 제외한 <strong>Non-GAAP 영업이익률은 67.0%($71.40B)</strong>에 달하는 반면,
+        이를 모두 비용 처리한 <strong>GAAP 영업이익률은 51.4%($54.74B)</strong>로 약 15.6%p의 구조적 괴리가 존재합니다.
+        FY2024 인수 직후 26.1%까지 떨어졌던 GAAP 영업이익률이 불과 2년 만에 51.4%로 2배 가까이 상승한 것은 <strong>고정 성격의 상각비가 일정한 가운데 AI 매출이 폭발적으로 팽창</strong>했기 때문입니다.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="chart-panel">
+          <div class="chart-title">FY2023–FY2026 영업이익률 추이 (%)</div>
+          <div class="chart-subtitle">GAAP / Non-GAAP 연결 마진 및 2대 사업부문별 영업이익률</div>
+          <div class="chart-box">
+            <canvas id="chartMarginTrend"></canvas>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title">FY2026 Non-GAAP → GAAP 영업이익 조정 브리지 ($B)</div>
+          <div class="chart-subtitle">부문 영업이익 합계($71.40B)에서 미배분 비용($16.66B) 차감 후 연결 GAAP 영업이익($54.74B)</div>
+          <div class="chart-box">
+            <canvas id="chartMarginBridge"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">2-1. 4개년 수익성 지표 및 GAAP ↔ Non-GAAP 조정 내역</h3>
+      <div class="table-wrap">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>손익 · 마진 항목 ($M, %)</th>
+              <th class="num">FY2023</th>
+              <th class="num">FY2024</th>
+              <th class="num">FY2025</th>
+              <th class="num">FY2026</th>
+              <th class="num">3년 변화 / 비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>연결 매출액 (Net Revenue)</td>
+              <td class="num">35,819</td>
+              <td class="num">51,574</td>
+              <td class="num">63,887</td>
+              <td class="num val-navy">106,531</td>
+              <td class="num val-pos">CAGR +43.8%</td>
+            </tr>
+            <tr>
+              <td>매출총이익 (GAAP Gross Profit) / 마진율</td>
+              <td class="num">24,690 (68.9%)</td>
+              <td class="num">32,509 (63.0%)</td>
+              <td class="num">43,294 (67.8%)</td>
+              <td class="num val-navy">73,013 (68.5%)</td>
+              <td class="num">반도체 67.1% / SW 93.6%*</td>
+            </tr>
+            <tr class="row-sub">
+              <td>연구개발비 (R&amp;D) / 매출 대비 비중</td>
+              <td class="num">5,253 (14.7%)</td>
+              <td class="num">9,310 (18.1%)</td>
+              <td class="num">10,977 (17.2%)</td>
+              <td class="num">11,826 (11.1%)</td>
+              <td class="num val-pos">매출 대비 -3.6%p 효율화</td>
+            </tr>
+            <tr class="row-sub">
+              <td>판매관리비 (SG&amp;A) / 매출 대비 비중</td>
+              <td class="num">1,592 (4.4%)</td>
+              <td class="num">4,959 (9.6%)</td>
+              <td class="num">4,211 (6.6%)</td>
+              <td class="num">4,093 (3.8%)</td>
+              <td class="num val-pos">극단적 판관비 통제</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>반도체 솔루션 부문 영업이익 (OPM)</td>
+              <td class="num">16,486 (58.5%)</td>
+              <td class="num">16,759 (55.7%)</td>
+              <td class="num">21,232 (57.6%)</td>
+              <td class="num">45,688 (61.0%)</td>
+              <td class="num val-pos">+2.5%p (AI 레버리지)</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>인프라 SW 부문 영업이익 (OPM)</td>
+              <td class="num">5,639 (73.8%)</td>
+              <td class="num">13,977 (65.1%)</td>
+              <td class="num">20,765 (76.8%)</td>
+              <td class="num">25,712 (81.3%)</td>
+              <td class="num val-pos">+7.4%p (VMware 통합)</td>
+            </tr>
+            <tr class="row-total">
+              <td>연결 Non-GAAP 영업이익 (OPM)</td>
+              <td class="num">22,125 (61.8%)</td>
+              <td class="num">30,736 (59.6%)</td>
+              <td class="num">41,997 (65.7%)</td>
+              <td class="num val-navy">71,400 (67.0%)</td>
+              <td class="num val-pos">+5.3%p | CAGR +47.8%</td>
+            </tr>
+            <tr class="row-sub">
+              <td>(-) 주식보상비용 (SBC)</td>
+              <td class="num">-2,171</td>
+              <td class="num">-5,670</td>
+              <td class="num">-7,568</td>
+              <td class="num">-8,328</td>
+              <td class="num val-neg">매출 대비 7.8% (주의)</td>
+            </tr>
+            <tr class="row-sub">
+              <td>(-) 인수 관련 무형자산 상각비</td>
+              <td class="num">미배분 포함</td>
+              <td class="num">-9,267</td>
+              <td class="num">-8,062</td>
+              <td class="num">-7,948</td>
+              <td class="num">비현금 회계 상각</td>
+            </tr>
+            <tr class="row-sub">
+              <td>(-) 구조조정 및 기타 인수·미배분 비용</td>
+              <td class="num">미배분 포함</td>
+              <td class="num">-2,336</td>
+              <td class="num">-883</td>
+              <td class="num">-382</td>
+              <td class="num val-pos">통합 비용 소멸 추세</td>
+            </tr>
+            <tr class="row-sub">
+              <td>미배분 비용 합계 (Total Unallocated)</td>
+              <td class="num">-5,918</td>
+              <td class="num">-17,273</td>
+              <td class="num">-16,513</td>
+              <td class="num">-16,658</td>
+              <td class="num">매출 대비 비중 15.6%</td>
+            </tr>
+            <tr class="row-total">
+              <td>연결 GAAP 영업이익 (OPM)</td>
+              <td class="num">16,207 (45.2%)</td>
+              <td class="num">13,463 (26.1%)</td>
+              <td class="num">25,484 (39.9%)</td>
+              <td class="num val-navy">54,742 (51.4%)</td>
+              <td class="num val-pos">+6.1%p (FY24 대비 +25.3%p)</td>
+            </tr>
+            <tr>
+              <td>당기순이익 (GAAP Net Income) / 순이익률</td>
+              <td class="num">14,082 (39.3%)</td>
+              <td class="num">5,895 (11.4%)</td>
+              <td class="num">23,126 (36.2%)</td>
+              <td class="num val-navy">45,466 (42.7%)</td>
+              <td class="num val-pos">희석 EPS $9.31 (YoY +95.2%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="meta-note">
+        * 부문별 매출총이익률은 10-K 부문 매출원가 기준(반도체 $24,612M, 인프라 SW $2,029M) 산출치이며, 미배분 매출원가($6,877M, 상각·SBC 포함) 차감 시 연결 GAAP GPM 68.5%와 정확히 일치합니다.
+        Q4 FY2026 단분기 실적은 GAAP 영업이익률 54.8%($19.44B), Non-GAAP 영업이익률 66.4%($23.55B)였으며, Q1 FY2027 가이던스는 Non-GAAP 영업이익률 약 66%를 제시했습니다.
+      </div>
+
+      <div class="insight-box warning">
+        <div class="insight-label">마진 품질 체크 | Non-GAAP 67.0%를 액면 그대로 보지 말아야 할 이유</div>
+        <p class="insight-desc">
+          무형자산 상각비($7.95B)는 과거 VMware 인수 시 계상된 비현금 회계비용이므로 Non-GAAP 조정의 합리성이 높습니다.
+          반면 <strong>주식보상비용(SBC $8.33B, 매출 대비 7.8%)은 기존 주주의 지분을 실질적으로 희석하는 경제적 비용</strong>입니다.
+          따라서 투자자는 Non-GAAP 67.0%보다 <strong>SBC를 반영하되 비현금 M&amp;A 상각비만 제외한 ‘실질 현금 영업이익률(58.8%, 구조조정·기타 포함 기준; 제외 시 59.2%)’</strong>과 <strong>FCF 마진(42.5%)</strong>을 병행 점검하는 것이 정교합니다.
+          또한 AI XPU 비중 확대(HBM·패키징 원가 포함 랙 시스템 공급)에 따라 향후 매출총이익률(GPM)은 소폭 희석될 수 있으나, 판관비·R&amp;D 고정비 레버리지로 영업이익률 65~67% 밴드 방어 여부는 핵심 관전 포인트입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03 ==================== -->
+    <section id="sec-03" class="card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">SECTION 03</span>
+          <h2 class="section-title">글로벌 경쟁력 및 경제적 해자(Economic Moat) 평가</h2>
+        </div>
+        <div class="section-source">출처: Broadcom 10-K, 제품 발표자료(Tomahawk 6/VCF 9), 시장조사 종합 추정</div>
+      </div>
+
+      <p class="card-desc">
+        브로드컴의 글로벌 경쟁력은 단일 히트 상품이 아니라 <strong>‘초고속 통신 물리 계층(SerDes) IP’, ‘첨단 패키징 커스텀 ASIC 설계 역량’, ‘자체 특수 팹 FBAR 필터’, ‘엔터프라이즈 인프라 SW 독점력’</strong>이라는 4개의 독립된 난공불락 진입장벽이 동시에 작동하는 구조에서 비롯됩니다.
+        경쟁사 대비 R&amp;D 절대 규모($11.83B)는 압도적이면서도 매출 대비 비율(11.1%)은 동종 업계 최저 수준을 유지해, <strong>최고의 기술 장벽과 최고의 자본 효율성</strong>을 동시에 달성하고 있습니다.
+      </p>
+
+      <!-- 100% Korean SVG Diagram: 4 Pillars of Global Competitiveness -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="브로드컴 글로벌 경쟁력 4대 해자 아키텍처">
+          <defs>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+            </marker>
+          </defs>
+          <!-- Background band -->
+          <rect x="10" y="10" width="940" height="260" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="480" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">브로드컴 4대 글로벌 경쟁력 기둥과 고객 락인(Lock-in) 구조</text>
+
+          <!-- Pillar 1 -->
+          <rect x="28" y="54" width="212" height="128" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+          <rect x="28" y="54" width="212" height="28" rx="7" fill="#1e3a8a"/>
+          <text x="134" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1. 커스텀 AI ASIC (XPU)</text>
+          <text x="134" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#0284c7">글로벌 점유율 ~70%</text>
+          <text x="42" y="121" font-size="11.2" fill="#334155">· 2nm/3nm 첨단 공정 Co-design</text>
+          <text x="42" y="139" font-size="11.2" fill="#334155">· HBM·2.5D/3D 패키징 통합 설계</text>
+          <text x="42" y="157" font-size="11.2" fill="#334155">· Google(2031)·Meta(2029) 장기계약</text>
+          <text x="42" y="173" font-size="11" fill="#64748b">· OpenAI·Anthropic 랙 단위 확장</text>
+
+          <!-- Pillar 2 -->
+          <rect x="256" y="54" width="212" height="128" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+          <rect x="256" y="54" width="212" height="28" rx="7" fill="#0284c7"/>
+          <text x="362" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2. 데이터센터 이더넷 스위칭</text>
+          <text x="362" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#0284c7">글로벌 점유율 ~90%</text>
+          <text x="270" y="121" font-size="11.2" fill="#334155">· Tomahawk 6 (단일칩 102.4Tbps)</text>
+          <text x="270" y="139" font-size="11.2" fill="#334155">· 212.5G PAM4 SerDes IP 독점력</text>
+          <text x="270" y="157" font-size="11.2" fill="#334155">· Tomahawk Ultra (250ns 저지연)</text>
+          <text x="270" y="173" font-size="11" fill="#64748b">· Jericho4 / 광 공동패키징(CPO)</text>
+
+          <!-- Pillar 3 -->
+          <rect x="484" y="54" width="212" height="128" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+          <rect x="484" y="54" width="212" height="28" rx="7" fill="#059669"/>
+          <text x="590" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. 프리미엄 무선 FBAR 필터</text>
+          <text x="590" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">고대역 RF 기술 장벽 최상</text>
+          <text x="498" y="121" font-size="11.2" fill="#334155">· 자체 특수 팹(미국 Fort Collins)</text>
+          <text x="498" y="139" font-size="11.2" fill="#334155">· 박막 압전 공진(FBAR) 원천 특허</text>
+          <text x="498" y="157" font-size="11.2" fill="#334155">· Apple과 2031년까지 300억$+</text>
+          <text x="498" y="173" font-size="11" fill="#64748b">· Wi-Fi/BT 내재화에도 RF 핵심 수성</text>
+
+          <!-- Pillar 4 -->
+          <rect x="712" y="54" width="220" height="128" rx="8" fill="#ffffff" stroke="#6b21a8" stroke-width="1.8"/>
+          <rect x="712" y="54" width="220" height="28" rx="7" fill="#6b21a8"/>
+          <text x="822" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4. 인프라 SW (VMware VCF)</text>
+          <text x="822" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#6b21a8">부문 영업이익률 81.3%</text>
+          <text x="726" y="121" font-size="11.2" fill="#334155">· 프라이빗 클라우드 가상화 표준</text>
+          <text x="726" y="139" font-size="11.2" fill="#334155">· 영구 라이선스 → 구독 번들 전환</text>
+          <text x="726" y="157" font-size="11.2" fill="#334155">· 중도해지 불가 장기계약(RPO 핵심)</text>
+          <text x="726" y="173" font-size="11" fill="#64748b">· 프라이빗 AI 추론 플랫폼(VCF 9)</text>
+
+          <!-- Connector arrows down -->
+          <line x1="134" y1="182" x2="134" y2="205" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+          <line x1="362" y1="182" x2="362" y2="205" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+          <line x1="590" y1="182" x2="590" y2="205" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+          <line x1="822" y1="182" x2="822" y2="205" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+          <!-- Outcome Foundation Bar -->
+          <rect x="28" y="210" width="904" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="480" y="229" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">
+            경제적 해자 통합 효과: 극단적 전환 비용(Switching Cost) + 선단 파운드리(TSMC) 협상력 + R&amp;D 집적 효과
+          </text>
+          <text x="480" y="246" text-anchor="middle" font-size="11.5" fill="#334155">
+            결과 → 잔여이행의무(RPO) $186.0B 확보 · Non-GAAP 영업이익률 67.0% · 연간 FCF $45.3B 창출 · 연쇄 M&amp;A 및 주주환원(FY2026 $20.8B) 선순환
+          </text>
+        </svg>
+        <div class="diagram-caption">그림 2. 브로드컴의 4대 핵심 사업 해자 및 선순환 자본배분 아키텍처 (모든 수치 FY2026 결산 및 공시·추정 기준)</div>
+      </div>
+
+      <!-- Moat Scorecard + Radar Chart -->
+      <div class="grid-asymmetric">
+        <div class="sub-card">
+          <div style="font-size:14px; font-weight:800; color:#1e293b; margin-bottom:14px;">
+            4대 경제적 해자 정량 스코어카드 (종합: Wide Moat / 확장 중)
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+              <span>1. 무형자산 및 원천 IP (가중치 30%)</span>
+              <span class="val-navy">4.8 / 5.0</span>
+            </div>
+            <div class="score-track"><div class="score-fill" style="width:96%; background:#1e3a8a;"></div></div>
+            <div style="font-size:12px; color:#475569; margin-top:4px;">2026~2045년 만기 광범위 특허 포트폴리오, 212.5G PAM4 SerDes, FBAR 압전 박막 원천 기술 보유.</div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+              <span>2. 전환 비용 (Switching Cost, 가중치 30%)</span>
+              <span class="val-navy">4.9 / 5.0</span>
+            </div>
+            <div class="score-track"><div class="score-fill" style="width:98%; background:#0284c7;"></div></div>
+            <div style="font-size:12px; color:#475569; margin-top:4px;">수천 대 AI 클러스터의 ASIC·네트워크 재설계 비용과 기업 핵심 IT의 VMware 이관 리스크가 극도로 높음.</div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+              <span>3. 원가 및 규모 우위 (가중치 25%)</span>
+              <span class="val-navy">4.7 / 5.0</span>
+            </div>
+            <div class="score-track"><div class="score-fill" style="width:94%; background:#059669;"></div></div>
+            <div style="font-size:12px; color:#475569; margin-top:4px;">TSMC 선단 공정·CoWoS 최상위 할당권 및 연 $11.8B R&amp;D 고정비 분산(매출 대비 판관비 3.8%).</div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+              <span>4. 네트워크 효과 · 오픈 생태계 (가중치 15%)</span>
+              <span class="val-navy">4.1 / 5.0</span>
+            </div>
+            <div class="score-track"><div class="score-fill" style="width:82%; background:#6b21a8;"></div></div>
+            <div style="font-size:12px; color:#475569; margin-top:4px;">NVIDIA CUDA의 폐쇄형 독점력에는 미치지 못하나, UEC·OCP Scale-Up Ethernet(SUE) 오픈 표준 연합 주도.</div>
+          </div>
+
+          <div style="margin-top:16px; padding-top:12px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; font-weight:700; color:#334155;">가중 종합 해자 점수</span>
+            <span style="font-size:18px; font-weight:800; color:#1e3a8a;">4.70 / 5.00 <span class="tag tag-green" style="margin-left:4px;">Expanding</span></span>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-title">경쟁력 역량 프로파일 비교 (레이더 차트)</div>
+          <div class="chart-subtitle">브로드컴 vs 엔비디아 vs 마벨 테크놀로지 (5점 만점 애널리스트 정성·정량 평가)</div>
+          <div class="chart-box">
+            <canvas id="chartMoatRadar"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">3-1. 핵심 기술 마일스톤 (FY2026 기준 양산·로드맵)</h3>
+      <div class="grid-3">
+        <div class="sub-card">
+          <span class="tag tag-navy" style="margin-bottom:8px;">Scale-Out 네트워킹</span>
+          <div style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">Tomahawk 6 (BCM78910)</div>
+          <p style="font-size:13.5px; color:#334155; margin:0; line-height:1.6;">
+            3nm 공정 기반 세계 최초 단일 칩 <strong>102.4 Tbps</strong> 이더넷 스위치(전작 대비 대역폭 2배). 64포트 1.6TbE / 128포트 800GbE 구성이 가능하며 100G(Peregrine) 및 200G(Condor) PAM4 SerDes 옵션을 제공해 10만~100만 XPU 클러스터를 연결합니다. CPO 버전(Davisson)으로 전력 한계도 돌파 중입니다.
+          </p>
+        </div>
+        <div class="sub-card">
+          <span class="tag tag-sky" style="margin-bottom:8px;">Scale-Up / DCI 확장</span>
+          <div style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">Tomahawk Ultra · SUE · Jericho4</div>
+          <p style="font-size:13.5px; color:#334155; margin:0; line-height:1.6;">
+            엔비디아 NVLink 독점에 맞서 OCP 기반 <strong>Scale-Up Ethernet(SUE / SUE-Lite)</strong> 개방형 규격을 주도하고 있습니다. <strong>Tomahawk Ultra</strong>는 250ns 초저지연 스위치 및 인네트워크 콜렉티브 연산을 구현했으며, <strong>Jericho4</strong>는 복수 데이터센터 간 무손실 장거리 AI 패브릭을 연결합니다.
+          </p>
+        </div>
+        <div class="sub-card">
+          <span class="tag tag-green" style="margin-bottom:8px;">엔터프라이즈 인프라</span>
+          <div style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">VMware Cloud Foundation 9</div>
+          <p style="font-size:13.5px; color:#334155; margin:0; line-height:1.6;">
+            수천 개 개별 SKU를 단일 풀스택 구독형(VCF)으로 통합해 영업효율과 ARPU를 극대화했습니다. 보안·규제로 퍼블릭 클라우드 이전이 어려운 금융·공공·대기업을 겨냥해 로컬 <strong>프라이빗 AI 추론 플랫폼</strong>으로 진화시키며 81.3%의 경이로운 부문 영업이익률을 기록했습니다.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">3-2. 핵심 개념 해설: 데이터센터 이더넷 스위칭 실리콘이란?</h3>
+      <p class="card-desc">
+        <strong>데이터센터 이더넷 스위칭 실리콘</strong>을 한마디로 비유하면 <strong>“수만~수십만 대의 AI 서버가 모인 거대 도시의 ‘초고속 교통 관제 칩’”</strong>입니다.
+        AI 모델 학습에는 10만~100만 개의 AI 칩(GPU·TPU·XPU)이 동시에 연산하며 매 순간 중간 결과를 주고받아야 하는데, 연산 칩이 아무리 빨라도 <strong>칩 사이 도로가 막히면 연산 칩이 대기 상태(병목)</strong>에 빠집니다.
+        이더넷 스위칭 실리콘은 바로 그 병목을 없애는 핵심 반도체 칩입니다.
+      </p>
+
+      <!-- 4-Word Breakdown Grid -->
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="sub-card" style="border-top:3px solid #1e3a8a;">
+          <div style="font-size:12px; font-weight:800; color:#1e3a8a; margin-bottom:4px;">단어 1 · 공간</div>
+          <div style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">데이터센터</div>
+          <p style="font-size:13px; color:#334155; margin:0; line-height:1.55;">
+            AI 학습·추론용 서버(GPU·TPU·XPU)가 수만~수십만 대 모여 있는 초대형 전산실입니다.
+          </p>
+        </div>
+        <div class="sub-card" style="border-top:3px solid #0284c7;">
+          <div style="font-size:12px; font-weight:800; color:#0284c7; margin-bottom:4px;">단어 2 · 통신 규칙</div>
+          <div style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">이더넷 (Ethernet)</div>
+          <p style="font-size:13px; color:#334155; margin:0; line-height:1.55;">
+            컴퓨터끼리 데이터를 주고받는 <strong>개방형 표준 통신 규칙</strong>으로, 가정·사무실 랜선 기술의 초고속 데이터센터 버전입니다.
+          </p>
+        </div>
+        <div class="sub-card" style="border-top:3px solid #059669;">
+          <div style="font-size:12px; font-weight:800; color:#059669; margin-bottom:4px;">단어 3 · 기능</div>
+          <div style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">스위칭 (Switching)</div>
+          <p style="font-size:13px; color:#334155; margin:0; line-height:1.55;">
+            수많은 서버에서 쏟아지는 데이터를 <strong>지연 없이 정확한 목적지 서버로 갈라 보내는 교통정리</strong> 역할입니다.
+          </p>
+        </div>
+        <div class="sub-card" style="border-top:3px solid #6b21a8;">
+          <div style="font-size:12px; font-weight:800; color:#6b21a8; margin-bottom:4px;">단어 4 · 물리 실체</div>
+          <div style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">실리콘 (Silicon)</div>
+          <p style="font-size:13px; color:#334155; margin:0; line-height:1.55;">
+            이 교통정리를 초고속으로 수행하는 <strong>핵심 반도체 칩(장비의 두뇌·엔진)</strong> 자체를 뜻합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 100% Korean SVG Diagram: Switching Silicon Concept & Role -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="데이터센터 이더넷 스위칭 실리콘 동작 원리와 완제품 스위치 관계도">
+          <defs>
+            <marker id="arrEthBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+            </marker>
+            <marker id="arrEthSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+            </marker>
+          </defs>
+          <rect x="8" y="8" width="944" height="204" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="480" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">AI 클러스터 내 이더넷 스위칭 실리콘 역할 및 생태계 구조 (엔진 vs 완성차)</text>
+
+          <!-- Left: AI Servers -->
+          <rect x="26" y="48" width="186" height="44" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+          <text x="119" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">AI 서버 랙 A (GPU · XPU)</text>
+          <text x="119" y="83" text-anchor="middle" font-size="10.2" fill="#475569">중간 연산 결과 전송</text>
+
+          <rect x="26" y="102" width="186" height="44" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+          <text x="119" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">AI 서버 랙 B (TPU · MTIA)</text>
+          <text x="119" y="137" text-anchor="middle" font-size="10.2" fill="#475569">중간 연산 결과 전송</text>
+
+          <rect x="26" y="156" width="186" height="42" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+          <text x="119" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">AI 서버 랙 C ... 10만~100만 칩</text>
+          <text x="119" y="190" text-anchor="middle" font-size="10.2" fill="#475569">병목 없는 고속 동기화 필수</text>
+
+          <!-- Arrows left to center -->
+          <line x1="212" y1="70" x2="274" y2="108" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrEthSky)"/>
+          <line x1="212" y1="124" x2="274" y2="124" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrEthSky)"/>
+          <line x1="212" y1="177" x2="274" y2="140" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrEthSky)"/>
+
+          <!-- Center outer: Finished Switch Box (Arista/Cisco) -->
+          <rect x="278" y="48" width="388" height="150" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,3"/>
+          <text x="472" y="68" text-anchor="middle" font-size="11.8" font-weight="800" fill="#0369a1">완제품 스위치 장비 (아리스타 · 시스코 등 = 차체·완성차)</text>
+          <text x="472" y="83" text-anchor="middle" font-size="10.2" fill="#475569">전원 · 냉각장치 · 포트 하우징 · 운영 소프트웨어(EOS 등) 결합</text>
+
+          <!-- Center inner: Broadcom Switching Silicon -->
+          <rect x="314" y="94" width="316" height="88" rx="8" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+          <text x="472" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">브로드컴 스위칭 실리콘 (= 핵심 엔진)</text>
+          <text x="472" y="135" text-anchor="middle" font-size="11.2" font-weight="700" fill="#bae6fd">Tomahawk 6 · 단일 칩 102.4 Tbps (= 12.8 TB/s)</text>
+          <text x="472" y="153" text-anchor="middle" font-size="10.6" fill="#e2e8f0">4GB 고화질 영화 약 3,200편을 1초 만에 동시 분류 · 전달</text>
+          <text x="472" y="170" text-anchor="middle" font-size="10.4" fill="#93c5fd">글로벌 데이터센터 스위칭 실리콘 점유율 ~90%</text>
+
+          <!-- Arrows center to right -->
+          <line x1="666" y1="108" x2="726" y2="86" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrEthBlue)"/>
+          <line x1="666" y1="140" x2="726" y2="160" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrEthBlue)"/>
+
+          <!-- Right: Destinations / Big Tech Adoption -->
+          <rect x="730" y="48" width="204" height="70" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+          <text x="832" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">목적지 AI 서버로 즉시 전달</text>
+          <text x="832" y="89" text-anchor="middle" font-size="10.5" fill="#334155">수십만 XPU가 하나의 슈퍼컴퓨터</text>
+          <text x="832" y="105" text-anchor="middle" font-size="10.5" fill="#334155">처럼 병렬 학습·추론 수행</text>
+
+          <rect x="730" y="128" width="204" height="70" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+          <text x="832" y="150" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">개방형 표준(이더넷) 채택 확대</text>
+          <text x="832" y="169" text-anchor="middle" font-size="10.5" fill="#334155">빅테크의 탈엔비디아·비용절감</text>
+          <text x="832" y="185" text-anchor="middle" font-size="10.5" fill="#334155">수요 → 브로드컴 통행료 매출</text>
+        </svg>
+        <div class="diagram-caption">그림 3. 데이터센터 이더넷 스위칭 실리콘의 동작 원리와 생태계 역할 분담 (100% 국문 도해)</div>
+      </div>
+
+      <!-- Comparison Table: Chip vs Box & Open Ethernet vs Proprietary -->
+      <div class="table-wrap">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>비교 축</th>
+              <th>브로드컴 (스위칭 실리콘 · 오픈 이더넷)</th>
+              <th>비교 대상 (완제품 장비 / 폐쇄형 전용망)</th>
+              <th>핵심 차이점 및 투자 의미</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>완제품 스위치 vs<br>스위칭 실리콘</strong></td>
+              <td><strong>브로드컴:</strong> 스위치 장비의 심장인 <strong>핵심 칩(‘엔진’)</strong>만 설계·공급 (Tomahawk 6 등, 점유율 ~90%)</td>
+              <td><strong>아리스타 · 시스코:</strong> 브로드컴 칩을 사다가 차체·전원·냉각·OS를 씌워 <strong>완성품 스위치 박스</strong>로 납품</td>
+              <td>완제품사 간 경쟁이 치열해도 어떤 장비가 팔리든 브로드컴의 엔진 칩 매출은 동반 성장</td>
+            </tr>
+            <tr>
+              <td><strong>개방형 도로 vs<br>폐쇄형 전용 도로</strong></td>
+              <td><strong>오픈 이더넷 (UEC / SUE):</strong> 누구나 쓸 수 있고 가격이 합리적인 표준 고속도로</td>
+              <td><strong>엔비디아 (InfiniBand · NVLink):</strong> 성능은 최상이나 고가이고 엔비디아 생태계에 종속</td>
+              <td>구글·메타·MSFT 등 빅테크의 탈종속·TCO 절감 수요가 확대될수록 이더넷 채택 비중 상승</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">쉽게 정리하는 핵심 포인트 | 왜 브로드컴의 초고마진 ‘통행료’인가?</div>
+        <p class="insight-desc">
+          <strong>Tomahawk 6</strong> 칩 단 하나의 처리량인 <strong>102.4 Tbps(= 초당 12.8 TB)</strong>는 <strong>4GB 고화질 영화 약 3,200편을 1초 만에 동시에 다른 서버로 분류·전송</strong>할 수 있는 속도입니다.
+          AI 클러스터가 10만 개에서 100만 개 칩 규모로 커질수록 연산 칩 간 통신량이 폭발적으로 증가하고, 개방형 표준 이더넷 시장의 핵심 칩을 브로드컴이 사실상 독점(~90%)하고 있어 <strong>AI 데이터센터 확장 자체가 브로드컴의 구조적 매출·이익 성장으로 직결</strong>됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04 ==================== -->
+    <section id="sec-04" class="card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">SECTION 04</span>
+          <h2 class="section-title">경쟁기업 구도 및 글로벌 피어 수익성 비교</h2>
+        </div>
+        <div class="section-source">출처: 각 사 2026년 최신 공시(10-K/10-Q/실적발표) 및 시장 리서치 취합</div>
+      </div>
+
+      <p class="card-desc">
+        브로드컴은 단일 산업이 아닌 <strong>4개 전선(AI 연산, AI 네트워킹, 무선 RF, 인프라 SW)</strong>에서 각 영역 최상위 기업과 동시에 경쟁합니다.
+        흥미로운 점은 상용 GPU의 엔비디아나 광 DSP의 마벨 등 어떤 경쟁사도 <strong>커스텀 ASIC + 초고속 이더넷 스위칭 + 고마진 엔터프라이즈 SW</strong>를 한 기업 내부에 수직 결합하지 못했다는 점이며,
+        2026년 기준 <strong>Non-GAAP 영업이익률 67.0%</strong>는 엔비디아를 제외한 모든 하드웨어·네트워킹·SW 경쟁사를 큰 격차로 상회합니다.
+      </p>
+
+      <div class="chart-panel" style="margin-bottom:22px;">
+        <div class="chart-title">글로벌 주요 경쟁기업 영업이익률 비교 — GAAP vs Non-GAAP (2026년 기준, %)</div>
+        <div class="chart-subtitle">상위 9개 피어 비교 | 기업별 회계연도 및 GAAP/Non-GAAP 기준 주석 참조</div>
+        <div class="chart-box tall">
+          <canvas id="chartPeerMargins"></canvas>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">4-1. 경쟁 전선별 8대 경쟁사 심층 비교 매트릭스</h3>
+      <div class="table-wrap">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>기업명 (티커)</th>
+              <th>직접 경쟁 영역</th>
+              <th class="num">GAAP OPM</th>
+              <th class="num">Non-GAAP OPM</th>
+              <th>브로드컴 대비 강점</th>
+              <th>브로드컴의 대응 우위 / 차이점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>브로드컴 (AVGO)</td>
+              <td>기준 기업 (전 영역 복합)</td>
+              <td class="num">51.4%</td>
+              <td class="num">67.0%</td>
+              <td colspan="2" class="center">연 매출 $106.5B · AI 커스텀 실리콘 + 이더넷 90% + FBAR + VMware SW 유일 통합 포트폴리오</td>
+            </tr>
+            <tr>
+              <td><strong>엔비디아 (NVDA)</strong></td>
+              <td>AI 가속기 / AI 네트워킹<br><span class="val-muted" style="font-size:12px;">(GPU vs XPU, InfiniBand vs Ethernet)</span></td>
+              <td class="num val-pos">~65.0%</td>
+              <td class="num val-pos">~70%+</td>
+              <td>CUDA 생태계 독점력, 범용성·즉시 배포, NVLink 폐쇄형 고속 랙 통합</td>
+              <td>브로드컴은 추론/특정 워크로드 <strong>TCO 절감형 XPU</strong>와 탈엔비디아 오픈 이더넷 연합 수혜</td>
+            </tr>
+            <tr>
+              <td><strong>마벨 테크놀로지 (MRVL)</strong></td>
+              <td>커스텀 AI ASIC / 광 DSP</td>
+              <td class="num">~17%</td>
+              <td class="num">~38~40%*</td>
+              <td>AWS(Trainium)·MSFT 맞춤형 ASIC 수주, 광통신 PAM4 DSP 강자</td>
+              <td>매출·R&amp;D 규모, 212.5G SerDes IP, Google·Meta 등 레퍼런스 깊이에서 브로드컴 압도</td>
+            </tr>
+            <tr>
+              <td><strong>AMD (AMD)</strong></td>
+              <td>AI 가속기 (Instinct GPU)</td>
+              <td class="num">~18%</td>
+              <td class="num">~24%</td>
+              <td>상용 GPU·EPYC CPU 패키지 공급 및 개방형 ROCm SW 생태계</td>
+              <td>브로드컴은 상용 GPU 경쟁이 아닌 고객 고유 아키텍처 대량 양산·네트워킹 동반 공급</td>
+            </tr>
+            <tr>
+              <td><strong>아리스타 (ANET)</strong></td>
+              <td>데이터센터 스위칭 시스템<br><span class="val-muted" style="font-size:12px;">(핵심 파트너 겸 일부 경쟁)</span></td>
+              <td class="num">~44%</td>
+              <td class="num">~49%</td>
+              <td>클라우드 최적화 EOS 소프트웨어 및 하이퍼스케일러 스위치 시스템</td>
+              <td>아리스타는 브로드컴 Tomahawk 칩을 구매하는 <strong>고객사이자 동맹</strong> (하드웨어 자체 대체 불가)</td>
+            </tr>
+            <tr>
+              <td><strong>시스코 (CSCO)</strong></td>
+              <td>엔터프라이즈·AI 네트워킹</td>
+              <td class="num">~30%</td>
+              <td class="num">~34.8%</td>
+              <td>글로벌 기업망 채널 지배력, 보안(Splunk) 결합, FY26 AI 수주 확대</td>
+              <td>칩 레벨 실리콘 원가·성능 우위(시스코도 브로드컴 스위치 칩 다수 채택)</td>
+            </tr>
+            <tr>
+              <td><strong>퀄컴 (QCOM)</strong></td>
+              <td>무선 모뎀 / 모바일 커넥티비티</td>
+              <td class="num">~18%</td>
+              <td class="num">~26%</td>
+              <td>5G 모뎀-RF 토탈 솔루션, 안드로이드 AP·오토모티브 다변화</td>
+              <td>브로드컴은 모뎀이 아닌 <strong>초고주파 FBAR 필터</strong> 영역의 절대적 공정 특허 해자 유지</td>
+            </tr>
+            <tr>
+              <td><strong>스카이웍스 (SWKS) · 코보 (QRVO)</strong></td>
+              <td>스마트폰 RF 프론트엔드 / 필터</td>
+              <td class="num">~4~6%</td>
+              <td class="num">~21~22%</td>
+              <td>범용 PA·BAW/SAW 필터 및 Wi-Fi 7 에지 모듈 공급</td>
+              <td>최상위 프리미엄 밴드(FBAR) 수율·특허 및 애플 2031년 장기계약으로 마진 격차 압도적</td>
+            </tr>
+            <tr>
+              <td><strong>뉴타닉스 (NTNX)</strong></td>
+              <td>엔터프라이즈 가상화 (VMware 대체)</td>
+              <td class="num">~10%</td>
+              <td class="num">~27%</td>
+              <td>VMware 가격 인상·번들 정책 반발 고객의 대안 플랫폼(ARR +16%)</td>
+              <td>대형 금융·공공·글로벌 대기업 핵심 워크로드의 극단적 전환 비용 및 VCF 풀스택 성능</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="meta-note">
+        * 마벨의 Non-GAAP 38~40%는 회사 중기 목표 모델 포함 근사 범위입니다. 엔비디아/시스코/스카이웍스/뉴타닉스 등 경쟁사 수치는 2026년 최신 분기·연간 공시 기반 근사치(회계결산월 상이)이며, 브로드컴은 FY2026 Form 10-K 확정 실적입니다.
+      </div>
+
+      <div class="insight-box success">
+        <div class="insight-label">전략적 포지셔닝 | ‘GPU 제국 엔비디아’ vs ‘오픈 AI 인프라 통행료 브로드컴’</div>
+        <p class="insight-desc">
+          엔비디아는 AI 학습·추론의 <strong>완제품 범용 생태계(GPU + CUDA + NVLink)</strong>를 지배하는 반면, 브로드컴은 빅테크들이 엔비디아 의존도와 비용(TCO)을 낮추기 위해 자체 칩(XPU)과 개방형 네트워크(Ethernet)를 선택할수록 이익이 커지는 <strong>‘탈엔비디아 최대 수혜자’</strong>입니다.
+          단, 장기적으로는 <strong>구글·메타·아마존 등의 완전 자체 설계 전환(브로드컴 의존 축소)</strong> 가능성과 <strong>엔비디아의 NVLink/Spectrum-X 확장</strong>이 가장 주목해야 할 경쟁 변수입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05 ==================== -->
+    <section id="sec-05" class="card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">SECTION 05</span>
+          <h2 class="section-title">주요 제품별 매출 연관성(Revenue Driver) 심층 분석</h2>
+        </div>
+        <div class="section-source">출처: SEC Form 10-K (FY2026), 공급망·전방산업 밸류체인 분석</div>
+      </div>
+
+      <p class="card-desc">
+        브로드컴의 매출은 단일 경기 사이클에 움직이지 않습니다.
+        <strong>AI 반도체(54.6%)는 빅테크의 AI CAPEX와 TSMC CoWoS·HBM 공급 한계</strong>에,
+        <strong>무선/브로드밴드/스토리지(15.7%)는 스마트폰 교체·통신사 투자·일반 서버 IT 사이클</strong>에,
+        <strong>인프라 SW(29.7%)는 글로벌 기업의 가상화 구독 갱신율과 이탈률(Churn)</strong>에 각각 연동됩니다.
+        아래 인과관계 구조도와 매트릭스로 각 제품의 핵심 동인과 선행 지표를 한눈에 확인할 수 있습니다.
+      </p>
+
+      <!-- 100% Korean SVG Causal Linkage Diagram -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="브로드컴 주요 제품군과 전방 매출 연동 변수 인과관계도">
+          <defs>
+            <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="arrNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+            </marker>
+          </defs>
+          <rect x="8" y="8" width="944" height="339" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="480" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">브로드컴 주요 제품 매출 연동 메커니즘 (외부 동인 → 공급·고객 → 제품 매출 → 실적 귀결)</text>
+
+          <!-- Column Headers -->
+          <rect x="24" y="42" width="235" height="24" rx="4" fill="#e2e8f0"/>
+          <text x="141" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">1단계: 핵심 전방·거시 동인</text>
+          <rect x="294" y="42" width="205" height="24" rx="4" fill="#e2e8f0"/>
+          <text x="396" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">2단계: 공급망 · 고객 매개체</text>
+          <rect x="534" y="42" width="205" height="24" rx="4" fill="#dbeafe"/>
+          <text x="636" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">3단계: 브로드컴 매출 제품군</text>
+          <rect x="774" y="42" width="162" height="24" rx="4" fill="#d1fae5"/>
+          <text x="855" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">4단계: 핵심 실적 영향</text>
+
+          <!-- Row 1: Custom AI XPU -->
+          <rect x="24" y="76" width="235" height="54" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+          <text x="35" y="96" font-size="11.5" font-weight="700" fill="#1e3a8a">빅테크·AI랩 AI CAPEX · 추론 폭증</text>
+          <text x="35" y="114" font-size="10.8" fill="#475569">TCO 절감 욕구 · 랙 단위 전력/냉각 투자</text>
+
+          <rect x="294" y="76" width="205" height="54" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+          <text x="305" y="96" font-size="11.2" font-weight="700" fill="#1e293b">Google·Meta·OpenAI·Anthropic</text>
+          <text x="305" y="114" font-size="10.8" fill="#475569">TSMC 3nm/2nm·CoWoS · HBM 공급</text>
+
+          <rect x="534" y="76" width="205" height="54" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+          <text x="636" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">커스텀 AI XPU (41.0%)</text>
+          <text x="636" y="115" text-anchor="middle" font-size="10.8" fill="#334155">추정 ~$43.65B · 초고성장 주력축</text>
+
+          <line x1="259" y1="103" x2="291" y2="103" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#arrNavy)"/>
+          <line x1="499" y1="103" x2="531" y2="103" stroke="#1e3a8a" stroke-width="1.5" marker-end="url(#arrNavy)"/>
+
+          <!-- Row 2: AI Networking -->
+          <rect x="24" y="140" width="235" height="48" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+          <text x="35" y="160" font-size="11.5" font-weight="700" fill="#0284c7">AI 클러스터 대형화 (10만→100만칩)</text>
+          <text x="35" y="177" font-size="10.8" fill="#475569">오픈 이더넷(UEC/SUE) 채택 확대</text>
+
+          <rect x="294" y="140" width="205" height="48" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+          <text x="305" y="160" font-size="11.2" font-weight="700" fill="#1e293b">아리스타·시스코·하이퍼스케일러</text>
+          <text x="305" y="177" font-size="10.8" fill="#475569">800G/1.6T 광모듈 · CPO 전환</text>
+
+          <rect x="534" y="140" width="205" height="48" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="636" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">AI 네트워킹·광 (13.7%)</text>
+          <text x="636" y="177" text-anchor="middle" font-size="10.8" fill="#334155">추정 ~$14.55B · 초고마진 핵심</text>
+
+          <line x1="259" y1="164" x2="291" y2="164" stroke="#475569" stroke-width="1.5" marker-end="url(#arrDark)"/>
+          <line x1="499" y1="164" x2="531" y2="164" stroke="#475569" stroke-width="1.5" marker-end="url(#arrDark)"/>
+
+          <!-- Row 3: Non-AI Semiconductors -->
+          <rect x="24" y="198" width="235" height="62" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+          <text x="35" y="218" font-size="11.5" font-weight="700" fill="#334155">스마트폰 교체 · 통신사/IT 경기</text>
+          <text x="35" y="235" font-size="10.6" fill="#475569">아이폰 출하량 · FTTH/DOCSIS 4.0</text>
+          <text x="35" y="250" font-size="10.6" fill="#475569">기업 서버·스토리지 교체 주기</text>
+
+          <rect x="294" y="198" width="205" height="62" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+          <text x="305" y="218" font-size="11.2" font-weight="700" fill="#1e293b">Apple (자체 칩 전환 변수 포함)</text>
+          <text x="305" y="235" font-size="10.6" fill="#475569">글로벌 통신사 · Dell/HPE 등 OEM</text>
+          <text x="305" y="250" font-size="10.6" fill="#475569">자체 FBAR 팹 + 유통사 재고 주기</text>
+
+          <rect x="534" y="198" width="205" height="62" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+          <text x="636" y="220" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">비AI 반도체 (15.7%)</text>
+          <text x="636" y="237" text-anchor="middle" font-size="10.8" fill="#334155">$16.70B · 무선·브로드밴드·</text>
+          <text x="636" y="251" text-anchor="middle" font-size="10.8" fill="#334155">서버/스토리지·산업용</text>
+
+          <line x1="259" y1="229" x2="291" y2="229" stroke="#475569" stroke-width="1.5" marker-end="url(#arrDark)"/>
+          <line x1="499" y1="229" x2="531" y2="229" stroke="#475569" stroke-width="1.5" marker-end="url(#arrDark)"/>
+
+          <!-- Row 4: Infrastructure Software -->
+          <rect x="24" y="270" width="235" height="58" rx="6" fill="#ffffff" stroke="#6b21a8" stroke-width="1.4"/>
+          <text x="35" y="290" font-size="11.5" font-weight="700" fill="#6b21a8">기업 프라이빗 클라우드 · 보안 규제</text>
+          <text x="35" y="307" font-size="10.6" fill="#475569">온프레미스 AI 추론(데이터 주권)</text>
+          <text x="35" y="322" font-size="10.6" fill="#475569">구독 번들 단가 vs 이탈률(Churn)</text>
+
+          <rect x="294" y="270" width="205" height="58" rx="6" fill="#ffffff" stroke="#6b21a8" stroke-width="1.4"/>
+          <text x="305" y="290" font-size="11.2" font-weight="700" fill="#1e293b">글로벌 금융·공공·대기업 IT 부서</text>
+          <text x="305" y="307" font-size="10.6" fill="#475569">다년 구독 계약 갱신 사이클</text>
+          <text x="305" y="322" font-size="10.6" fill="#475569">경쟁 대체재(Nutanix 등) 확산 속도</text>
+
+          <rect x="534" y="270" width="205" height="58" rx="6" fill="#f5f3ff" stroke="#6b21a8" stroke-width="1.8"/>
+          <text x="636" y="293" text-anchor="middle" font-size="12" font-weight="800" fill="#581c87">인프라 SW (29.7%)</text>
+          <text x="636" y="311" text-anchor="middle" font-size="10.8" fill="#334155">$31.63B · VMware VCF 핵심</text>
+
+          <line x1="259" y1="299" x2="291" y2="299" stroke="#475569" stroke-width="1.5" marker-end="url(#arrDark)"/>
+          <line x1="499" y1="299" x2="531" y2="299" stroke="#475569" stroke-width="1.5" marker-end="url(#arrDark)"/>
+
+          <!-- Column 4 Outcome Cards -->
+          <rect x="774" y="76" width="162" height="112" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="855" y="99" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">외형 폭발 엔진</text>
+          <text x="855" y="120" text-anchor="middle" font-size="11" fill="#1e293b">매출 성장률 대부분 결정</text>
+          <text x="855" y="138" text-anchor="middle" font-size="11" fill="#1e293b">AI 매출 YoY +191%</text>
+          <text x="855" y="156" text-anchor="middle" font-size="11" fill="#1e293b">CoWoS/HBM 병목 시</text>
+          <text x="855" y="172" text-anchor="middle" font-size="11" fill="#dc2626">출하 이연 리스크 존재</text>
+
+          <rect x="774" y="198" width="162" height="62" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+          <text x="855" y="220" text-anchor="middle" font-size="11.2" font-weight="700" fill="#334155">경기 순환 방어·보완</text>
+          <text x="855" y="238" text-anchor="middle" font-size="10.6" fill="#475569">기저 현금 창출 (약 $16.7B)</text>
+          <text x="855" y="252" text-anchor="middle" font-size="10.6" fill="#475569">성장성 낮고 계절성 존재</text>
+
+          <rect x="774" y="270" width="162" height="58" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+          <text x="855" y="292" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">이익·현금 하방 지지</text>
+          <text x="855" y="310" text-anchor="middle" font-size="10.8" fill="#334155">영업이익률 81.3% 고정 버팀목</text>
+
+          <line x1="739" y1="103" x2="771" y2="115" stroke="#059669" stroke-width="1.4" marker-end="url(#arrDark)"/>
+          <line x1="739" y1="164" x2="771" y2="152" stroke="#059669" stroke-width="1.4" marker-end="url(#arrDark)"/>
+          <line x1="739" y1="229" x2="771" y2="229" stroke="#475569" stroke-width="1.4" marker-end="url(#arrDark)"/>
+          <line x1="739" y1="299" x2="771" y2="299" stroke="#1e3a8a" stroke-width="1.4" marker-end="url(#arrNavy)"/>
+        </svg>
+        <div class="diagram-caption">그림 4. 브로드컴 주요 제품군별 외부 매출 연동 변수 및 실적 귀결 구조 (100% 국문 인과관계도)</div>
+      </div>
+
+      <h3 class="sub-heading">5-1. 6대 제품군별 핵심 연동 변수 · 민감도 · 선행 지표 매트릭스</h3>
+      <div class="table-wrap">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>제품군 (매출 비중)</th>
+              <th>1차 직접 연동 변수</th>
+              <th>2차 간접/공급망 변수</th>
+              <th>확인해야 할 핵심 선행 지표</th>
+              <th class="center">경기 민감도</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>커스텀 AI XPU</strong><br><span class="val-muted" style="font-size:12px;">(~41.0%)</span></td>
+              <td>Google·Meta·OpenAI·Anthropic의 <strong>AI 데이터센터 CAPEX</strong> 및 추론 토큰 트래픽 증가율</td>
+              <td><strong>TSMC 선단 공정(3nm/2nm)·CoWoS 캐파</strong>, HBM3E/HBM4 수급, 데이터센터 전력 확보</td>
+              <td>하이퍼스케일러 분기 CAPEX 가이던스, TSMC CoWoS 증설, XPU 랙 리스 금융 체결</td>
+              <td class="center"><span class="tag tag-red">매우 높음</span></td>
+            </tr>
+            <tr>
+              <td><strong>AI 네트워킹·스위치/광</strong><br><span class="val-muted" style="font-size:12px;">(~13.7%)</span></td>
+              <td>AI 클러스터 내 가속기 연결 대수(<strong>10만 → 100만 개</strong>) 및 노드당 대역폭(800G→1.6T)</td>
+              <td>InfiniBand 대비 <strong>오픈 이더넷(UEC/SUE) 채택 비중</strong>, 구리 vs 광(CPO) 인터커넥트 전환</td>
+              <td>아리스타·시스코 수주잔고, Tomahawk 6 양산 출하량, 1.6T 광트랜시버 발주 동향</td>
+              <td class="center"><span class="tag tag-red">높음</span></td>
+            </tr>
+            <tr>
+              <td><strong>무선 반도체 (FBAR 등)</strong><br><span class="val-muted" style="font-size:12px;">(비AI 핵심축)</span></td>
+              <td><strong>Apple 아이폰 출하량</strong> 및 프리미엄 프로 모델 비중, 대당 RF 필터 탑재 금액(BOM)</td>
+              <td>Apple의 자체 무선칩(Wi-Fi/BT N1 등) 내재화 속도, 5G-A/6G 주파수 대역 복잡도</td>
+              <td>애플 분기별 iPhone 매출, 대만 폭스콘 월별 출하, 미-중 스마트폰 판매 추이</td>
+              <td class="center"><span class="tag tag-amber">보통(계절성)</span></td>
+            </tr>
+            <tr>
+              <td><strong>브로드밴드·통신 액세스</strong><br><span class="val-muted" style="font-size:12px;">(비AI)</span></td>
+              <td>글로벌 통신사(AT&amp;T, Comcast 등) <strong>초고속 인터넷 인프라 투자(FTTH/PON·DOCSIS 4.0)</strong></td>
+              <td>통신장비 고객사 재고 소화 주기, 각국 정부 광대역 보급 보조금 집행 속도, Wi-Fi 7 보급</td>
+              <td>통신사 연례 CAPEX 예산, 노키아·에릭슨·케이블 모뎀 업체 수주 및 재고회전일수</td>
+              <td class="center"><span class="tag tag-amber">보통(사이클)</span></td>
+            </tr>
+            <tr>
+              <td><strong>서버·스토리지 / 비AI 네트워킹</strong><br><span class="val-muted" style="font-size:12px;">(비AI)</span></td>
+              <td>글로벌 기업들의 <strong>일반 서버(CPU) 교체 주기</strong> 및 AI 데이터 레이크용 대용량 스토리지 증설</td>
+              <td>엔터프라이즈 IT 예산 증감, HDD/SSD 출하량, PCIe Gen5/Gen6 전환율</td>
+              <td>Dell·HPE·Supermicro 서버 출하, 씨게이트·웨스턴디지털 대용량 HDD 수요</td>
+              <td class="center"><span class="tag tag-amber">보통</span></td>
+            </tr>
+            <tr>
+              <td><strong>인프라 소프트웨어</strong><br><span class="val-muted" style="font-size:12px;">(29.7%, VMware 등)</span></td>
+              <td>글로벌 대기업의 <strong>VCF 구독 전환율</strong> 및 다년 계약 갱신 시점의 단가(ARPU) 상승률</td>
+              <td><strong>고객 이탈률(Churn → Nutanix·OpenShift)</strong>, 기업 내 프라이빗 AI 도입, 데이터 주권 규제</td>
+              <td>VMware ARR 성장률, 잔여이행의무(RPO) 증감, EU/미국 반독점·라이선스 소송 동향</td>
+              <td class="center"><span class="tag tag-green">낮음(방어적)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-box info">
+        <div class="insight-label">한국 반도체 밸류체인과의 직접 연동성 시사점</div>
+        <p class="insight-desc">
+          브로드컴의 커스텀 AI XPU($43.65B 추정)는 엔비디아 GPU와 마찬가지로 대당 대용량 <strong>HBM(고대역폭 메모리)</strong>을 필수 탑재하므로, <strong>SK하이닉스·삼성전자의 HBM3E/HBM4 수주 및 판가</strong>와 강한 양(+)의 상관관계를 갖습니다.
+          또한 Tomahawk 6(102.4Tbps)·XPU 랙 시스템 확대는 국내 <strong>초고다층 AI 서버 기판(FC-BGA/MLB), 반도체 테스트 소켓, 1.6T 광통신 부품사</strong>의 업황 선행 지표로도 활용 가치가 매우 높습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06 ==================== -->
+    <section id="sec-06" class="card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">SECTION 06</span>
+          <h2 class="section-title">재무 건전성 · 운전자본 포렌식 및 핵심 리스크</h2>
+        </div>
+        <div class="section-source">출처: SEC EDGAR Broadcom FY2026 Form 10-K (재무상태표·현금흐름표·주석)</div>
+      </div>
+
+      <p class="card-desc">
+        FY2026 브로드컴은 영업현금흐름 <strong>$47.24B(순이익 대비 103.9%)</strong>, 잉여현금흐름 <strong>$45.28B</strong>를 창출하며 VMware 인수 부채를 빠르게 축소(순차입금 FY2025 ~$49.0B → FY2026 ~$28.6B, 단기차입금 $0)하고 주주에게 <strong>배당 $12.39B + 자사주 매입 $8.45B = 총 $20.84B</strong>를 환원했습니다.
+        그러나 매출 폭증 이면에 <strong>단일 유통사·고객 집중도 급등, 매출채권·재고자산 급증, 그리고 AI 랙 리스 관련 부외 잔존가치보증(RVG)</strong>이라는 중대한 구조적 리스크가 새롭게 부각되고 있습니다.
+      </p>
+
+      <h3 class="sub-heading">6-1. 4개년 요약 재무상태표 · 현금흐름 · 운전자본 지표 (FY2023–FY2026)</h3>
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>재무 · 운전자본 항목 ($M)</th>
+              <th class="num">FY2023</th>
+              <th class="num">FY2024</th>
+              <th class="num">FY2025</th>
+              <th class="num">FY2026</th>
+              <th>포렌식 해석 / YoY 변화</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>현금 및 현금성자산</td>
+              <td class="num">14,189</td>
+              <td class="num">9,348</td>
+              <td class="num">16,178</td>
+              <td class="num val-pos">28,624</td>
+              <td>YoY +76.9%, 유동비율 293.7% 확보</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>매출채권 (Accounts Receivable, net)</td>
+              <td class="num">3,154</td>
+              <td class="num">4,416</td>
+              <td class="num">7,145</td>
+              <td class="num val-neg">19,910</td>
+              <td><span class="val-neg">YoY +178.7%</span> (매출 +66.8% 상회) · 단일 고객 68% 집중</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>재고자산 (Inventory, net)</td>
+              <td class="num">1,898</td>
+              <td class="num">1,760</td>
+              <td class="num">2,270</td>
+              <td class="num">5,733</td>
+              <td>YoY +152.6% · Q1 FY27 AI $26B 납품 대비 선제 비축</td>
+            </tr>
+            <tr>
+              <td>매입채무 (Accounts Payable)</td>
+              <td class="num">1,210</td>
+              <td class="num">1,662</td>
+              <td class="num">1,560</td>
+              <td class="num">6,243</td>
+              <td>YoY +300.2% · TSMC/공급망 결제 조건 반영</td>
+            </tr>
+            <tr>
+              <td>영업권 (Goodwill) / 총자산 대비 비중</td>
+              <td class="num">43,653 (59.9%)</td>
+              <td class="num">97,873 (59.1%)</td>
+              <td class="num">97,801 (57.2%)</td>
+              <td class="num">97,995 (48.2%)</td>
+              <td>누적 M&amp;A 영업권 비중 점진 하락 (총자산 $203.2B)</td>
+            </tr>
+            <tr>
+              <td>장기차입금 (Long-Term Debt)</td>
+              <td class="num val-muted">별도 분류</td>
+              <td class="num val-muted">별도 분류</td>
+              <td class="num">61,984</td>
+              <td class="num val-pos">57,223</td>
+              <td>단기차입금 $0 (전년 $3.15B 전액 상환)</td>
+            </tr>
+            <tr>
+              <td>자기자본 (Total Equity) / 부채비율</td>
+              <td class="num">23,988 (203.7%)</td>
+              <td class="num">67,678 (144.8%)</td>
+              <td class="num">81,292 (110.5%)</td>
+              <td class="num val-pos">112,488 (80.6%)</td>
+              <td>기말 ROE 40.4% (평균 자기자본 기준 46.9%)</td>
+            </tr>
+            <tr class="row-total">
+              <td>영업현금흐름 (OCF) / CapEx / FCF</td>
+              <td class="num">18,085 / 452 / 17,633</td>
+              <td class="num">19,962 / 548 / 19,414</td>
+              <td class="num">27,537 / 623 / 26,914</td>
+              <td class="num val-navy">47,239 / 1,958 / 45,281</td>
+              <td>OCF/순이익 103.9% · FCF 마진 42.5%</td>
+            </tr>
+            <tr>
+              <td>주주환원 (현금배당 + 자사주 매입)</td>
+              <td class="num">13,469</td>
+              <td class="num">16,990</td>
+              <td class="num">13,592</td>
+              <td class="num val-pos">20,840</td>
+              <td>배당 $12.39B (분기 $0.72/주, +11%) + 매입 $8.45B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="meta-note" style="margin-bottom:20px;">
+        <strong>운전자본 회전일수(연말 잔액·연간 매출/원가 기준) 포렌식:</strong>
+        FY2025 → FY2026 기준 DSO(매출채권)는 <strong>40.8일 → 68.2일</strong>, DIO(재고)는 <strong>40.2일 → 62.4일</strong>, DPO(매입채무)는 <strong>27.7일 → 68.0일</strong>로 변화하여 현금전환주기(CCC = DSO + DIO - DPO)는 <strong>53.4일 → 62.7일</strong>(+9.3일)로 소폭 늘어났습니다.
+        단, Q4 FY2026 단분기 매출($35.44B) 연환산($141.77B) 기준으로 재계산하면 DSO는 약 <strong>51.3일</strong> 수준으로, 연간 지표 대비 실제 회수 속도는 양호하나 <strong>단일 고객 68% 채권 집중</strong>은 분기별 회수 여부를 반드시 추적해야 합니다.
+      </div>
+
+      <h3 class="sub-heading">6-2. 핵심 5대 투자·사업 리스크 매트릭스</h3>
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>리스크 영역</th>
+              <th class="center">심각도</th>
+              <th>공시 원천 팩트 (FY2026 10-K / 8-K)</th>
+              <th>잠재 파급 영향 및 체크포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 고객 · 유통 집중도 급등</strong></td>
+              <td class="center"><span class="tag tag-red">높음</span></td>
+              <td>단일 유통사(WT Microelectronics) 매출 <strong>49%</strong>(전년 32%), 상위 5대 최종 고객 <strong>50%</strong>(전년 40%), 단일 고객 매출채권 <strong>68%</strong>(전년 44%).</td>
+              <td>Google·Meta·OpenAI·Anthropic 중 단 1곳의 발주 지연·프로젝트 취소 시 전사 매출·현금흐름 급변 가능.</td>
+            </tr>
+            <tr>
+              <td><strong>2. AI 랙 리스 잔존가치보증(RVG)</strong></td>
+              <td class="center"><span class="tag tag-red">높음</span></td>
+              <td>특수목적법인(SPE/VIE) AI 랙 리스 관련 최대 보증 한도 약 <strong>$72B</strong>($29B + $43B, FY26 말 실제 실행 노출액은 약 $1.5B로 제한적).</td>
+              <td>프론티어 AI 랩의 자금조달 난항 또는 구세대 칩 가치 급락 시 부외 우발채무가 실질 현금 유출로 전환될 위험.</td>
+            </tr>
+            <tr>
+              <td><strong>3. TSMC 단일 의존 · 미중 통상</strong></td>
+              <td class="center"><span class="tag tag-amber">중상</span></td>
+              <td>선단 웨이퍼·CoWoS 대부분을 TSMC에 의존. 중국(홍콩 포함) 매출 비중 <strong>13.6%($14.47B)</strong>.</td>
+              <td>대만 지정학 리스크, 선단 공정 캐파 경합(NVIDIA·Apple), 대중국 AI 반도체 수출규제 강화 시 직격탄.</td>
+            </tr>
+            <tr>
+              <td><strong>4. 애플 내재화 · VMware 이탈</strong></td>
+              <td class="center"><span class="tag tag-amber">보통</span></td>
+              <td>Apple의 Wi-Fi/BT 칩 자체화 진행. VMware 구독 번들·가격 인상 반발로 일부 고객이 Nutanix 등으로 이전.</td>
+              <td>FBAR 2031년($30B+) 장기계약으로 급락은 방어하나, 비AI 무선 성장률 정체 및 소프트웨어 신규 고객 둔화 우려.</td>
+            </tr>
+            <tr>
+              <td><strong>5. 영업권 · 차입금 · SBC 희석</strong></td>
+              <td class="center"><span class="tag tag-slate">관리 가능</span></td>
+              <td>영업권 $98.0B(총자산 48.2%), 장기차입금 $57.2B, 연간 SBC $8.33B(매출 7.8%).</td>
+              <td>고성장 국면에서는 FCF($45.3B)로 안정 관리 가능하나, AI 다운턴 진입 시 영업권 손상차손·희석 부담 부각.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Final Synthesis & Monitoring Triggers -->
+      <div class="insight-box success">
+        <div class="insight-label">종합 결론 및 향후 1~2분기 핵심 모니터링 트리거 3선</div>
+        <p class="insight-desc" style="margin-bottom:10px;">
+          브로드컴은 <strong>‘AI 인프라의 숨은 표준 독점자(Custom XPU ~70%, Ethernet ~90%)’</strong>와 <strong>‘초고수익 엔터프라이즈 SW(OPM 81.3%)’</strong>를 결합하여, FY2026 매출 $106.5B · Non-GAAP 영업이익률 67.0% · FCF $45.3B라는 역사적 실적을 달성했습니다.
+          향후 1~2분기 투자 판단 시 아래 3대 정량 트리거의 달성 여부를 핵심 점검 기준으로 삼아야 합니다.
+        </p>
+        <div class="grid-3">
+          <div style="background:#ffffff; border:1px solid #a7f3d0; border-radius:6px; padding:12px;">
+            <div style="font-size:12px; font-weight:800; color:#047857; margin-bottom:4px;">트리거 1. Q1 FY2027 가이던스</div>
+            <div style="font-size:13px; color:#1e293b;">전사 매출 <strong>$38.7B</strong> · AI 반도체 <strong>$26.0B</strong> · Non-GAAP 영업이익률 <strong>~66%</strong> 달성 및 AI 믹스 상승 시 GPM 방어력 확인.</div>
+          </div>
+          <div style="background:#ffffff; border:1px solid #a7f3d0; border-radius:6px; padding:12px;">
+            <div style="font-size:12px; font-weight:800; color:#047857; margin-bottom:4px;">트리거 2. 운전자본 · RVG 건전성</div>
+            <div style="font-size:13px; color:#1e293b;">FY2026 말 급증한 매출채권(<strong>$19.91B</strong>)의 정상 현금 회수 여부와 <strong>$72B 한도 RVG</strong>의 실제 실행·신용보강 추이 점검.</div>
+          </div>
+          <div style="background:#ffffff; border:1px solid #a7f3d0; border-radius:6px; padding:12px;">
+            <div style="font-size:12px; font-weight:800; color:#047857; margin-bottom:4px;">트리거 3. 차세대 XPU · Tomahawk 6</div>
+            <div style="font-size:13px; color:#1e293b;">Google·Meta·OpenAI·Anthropic <strong>RPO($186B)</strong>의 실제 매출 전환 속도와 Tomahawk 6(102.4T) · SUE 채택 확대 검증.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>데이터 출처 및 유의사항:</strong>
+      본 보고서의 브로드컴 재무·부문·지역·집중도·RPO·운전자본 수치는 <strong>SEC EDGAR Broadcom Inc. FY2026 Form 10-K (2026.12.16 공시, Accession No. 0001730168-26-000094)</strong> 및 <strong>Q4 FY2026 Form 8-K (2026.12.09 공시)</strong> 원천 데이터를 기반으로 작성되었습니다.
+      세부 AI 구성(XPU 약 75% vs 네트워킹 약 25%), 시장점유율(Ethernet ~90%, Custom ASIC ~70%), 경쟁사 2026년 영업이익률은 각 사 최신 IR 공시 및 산업 리서치 자료를 병행 참조했습니다.
+      기준 환율은 2026년 12월 31일 종가 기준 <strong>1 USD = 1,330.94 KRW</strong>를 적용했습니다.
+      본 문서는 정보 제공 및 기업 연구 목적의 분석 자료이며 특정 종목의 매수·매도 투자 권유를 구성하지 않습니다.
+    </footer>
+
+  </main>
+
+  <script>
+    Chart.defaults.font.family = '"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif';
+    Chart.defaults.color = '#334155';
+
+    // 1. FY2026 Revenue Mix Donut Chart
+    new Chart(document.getElementById('chartRevenueDonut'), {
+      type: 'doughnut',
+      data: {
+        labels: [
+          '커스텀 AI 가속기 XPU (41.0%)',
+          '인프라 SW · VMware (29.7%)',
+          '비AI 반도체 합계 (15.7%)',
+          'AI 네트워킹 · 광 (13.7%)'
+        ],
+        datasets: [{
+          data: [43.65, 31.63, 16.70, 14.55],
+          backgroundColor: ['#1e3a8a', '#6b21a8', '#94a3b8', '#0284c7'],
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '58%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, padding: 12, font: { size: 12, weight: '600' } }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const v = ctx.raw;
+                const pct = ((v / 106.53) * 100).toFixed(1);
+                return ` $${v.toFixed(2)}B (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // 2. FY2023-FY2026 Revenue Stack Chart
+    new Chart(document.getElementById('chartRevenueStack'), {
+      type: 'bar',
+      data: {
+        labels: ['FY2023', 'FY2024', 'FY2025', 'FY2026'],
+        datasets: [
+          {
+            label: 'AI 반도체 ($B)',
+            data: [4.20, 12.20, 20.00, 58.20],
+            backgroundColor: '#1e3a8a',
+            borderRadius: 3
+          },
+          {
+            label: '비AI 반도체 ($B)',
+            data: [23.98, 17.90, 16.86, 16.70],
+            backgroundColor: '#64748b',
+            borderRadius: 3
+          },
+          {
+            label: '인프라 소프트웨어 ($B)',
+            data: [7.64, 21.48, 27.03, 31.63],
+            backgroundColor: '#7e22ce',
+            borderRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { font: { weight: '700' } } },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            max: 120,
+            grid: { color: '#e2e8f0' },
+            ticks: { callback: v => '$' + v + 'B' }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12, font: { size: 12, weight: '600' } } },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            callbacks: {
+              footer: items => '총매출: $' + items.reduce((s, i) => s + i.raw, 0).toFixed(2) + 'B'
+            }
+          }
+        }
+      }
+    });
+
+    // 3. Quarterly AI Semiconductor Revenue + Q1 FY27 Guidance
+    new Chart(document.getElementById('chartAiQuarterly'), {
+      type: 'bar',
+      data: {
+        labels: ['Q1 FY26', 'Q2 FY26', 'Q3 FY26', 'Q4 FY26', 'Q1 FY27(E)'],
+        datasets: [{
+          label: '분기 AI 반도체 매출 ($B)',
+          data: [8.4, 10.8, 16.7, 22.3, 26.0],
+          backgroundColor: ['#3b82f6', '#2563eb', '#1d4ed8', '#1e3a8a', '#0284c7'],
+          borderRadius: 6,
+          barPercentage: 0.62
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { weight: '700', size: 11.5 } } },
+          y: {
+            beginAtZero: true,
+            max: 30,
+            grid: { color: '#e2e8f0' },
+            ticks: { callback: v => '$' + v + 'B' }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` AI 매출: $${ctx.raw.toFixed(1)}B` } }
+        }
+      }
+    });
+
+    // 4. Geographic Revenue Bar (FY2026 10-K)
+    new Chart(document.getElementById('chartGeoBar'), {
+      type: 'bar',
+      data: {
+        labels: ['기타 지역', '대만', '싱가포르', '미국', '중국(홍콩 포함)'],
+        datasets: [{
+          label: '매출 비중 (%)',
+          data: [24.3, 24.2, 20.6, 17.3, 13.6],
+          backgroundColor: ['#94a3b8', '#0284c7', '#0ea5e9', '#1e3a8a', '#d97706'],
+          borderRadius: 5,
+          barPercentage: 0.65
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 30,
+            grid: { color: '#e2e8f0' },
+            ticks: { callback: v => v + '%' }
+          },
+          y: { grid: { display: false }, ticks: { font: { weight: '600', size: 11.5 } } }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const usd = [25.92, 25.79, 21.90, 18.45, 14.47][ctx.dataIndex];
+                return ` ${ctx.raw}% ($${usd.toFixed(2)}B)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // 5. Operating Margin Trend (FY2023-FY2026)
+    new Chart(document.getElementById('chartMarginTrend'), {
+      type: 'line',
+      data: {
+        labels: ['FY2023', 'FY2024', 'FY2025', 'FY2026'],
+        datasets: [
+          {
+            label: '인프라 SW 부문 OPM',
+            data: [73.8, 65.1, 76.8, 81.3],
+            borderColor: '#6b21a8',
+            backgroundColor: '#6b21a8',
+            borderWidth: 2.5,
+            borderDash: [5, 4],
+            tension: 0.25,
+            pointRadius: 5
+          },
+          {
+            label: '연결 Non-GAAP OPM',
+            data: [61.8, 59.6, 65.7, 67.0],
+            borderColor: '#059669',
+            backgroundColor: '#059669',
+            borderWidth: 3,
+            tension: 0.25,
+            pointRadius: 5
+          },
+          {
+            label: '반도체 솔루션 부문 OPM',
+            data: [58.5, 55.7, 57.6, 61.0],
+            borderColor: '#0284c7',
+            backgroundColor: '#0284c7',
+            borderWidth: 2.5,
+            borderDash: [5, 4],
+            tension: 0.25,
+            pointRadius: 5
+          },
+          {
+            label: '연결 GAAP OPM',
+            data: [45.2, 26.1, 39.9, 51.4],
+            borderColor: '#1e3a8a',
+            backgroundColor: '#1e3a8a',
+            borderWidth: 3,
+            tension: 0.25,
+            pointRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { weight: '700' } } },
+          y: {
+            min: 15,
+            max: 90,
+            grid: { color: '#e2e8f0' },
+            ticks: { callback: v => v + '%' }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, padding: 10, font: { size: 11.5, weight: '600' } } },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toFixed(1)}%` }
+          }
+        }
+      }
+    });
+
+    // 6. FY2026 Non-GAAP to GAAP Bridge (Floating Bar Waterfall)
+    new Chart(document.getElementById('chartMarginBridge'), {
+      type: 'bar',
+      data: {
+        labels: ['Non-GAAP\n영업이익', '주식보상\n(SBC)', '무형자산\n상각비', '구조조정\n·기타', 'GAAP\n영업이익'],
+        datasets: [{
+          label: '조정 내역 ($B)',
+          data: [
+            [0, 71.40],
+            [63.07, 71.40],
+            [55.12, 63.07],
+            [54.74, 55.12],
+            [0, 54.74]
+          ],
+          backgroundColor: ['#059669', '#dc2626', '#d97706', '#94a3b8', '#1e3a8a'],
+          borderRadius: 4,
+          barPercentage: 0.62
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11.5, weight: '700' } } },
+          y: {
+            beginAtZero: true,
+            max: 80,
+            grid: { color: '#e2e8f0' },
+            ticks: { callback: v => '$' + v + 'B' }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const labels = ['+$71.40B (마진 67.0%)', '-$8.33B (-7.8%p)', '-$7.95B (-7.5%p)', '-$0.38B (-0.4%p)', '$54.74B (마진 51.4%)'];
+                return ' ' + labels[ctx.dataIndex];
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // 7. Moat Radar Chart
+    new Chart(document.getElementById('chartMoatRadar'), {
+      type: 'radar',
+      data: {
+        labels: ['원천 IP · 특허', '전환 비용', '원가 · 규모 우위', 'SW 반복 수익', '개방형 생태계'],
+        datasets: [
+          {
+            label: '브로드컴 (AVGO)',
+            data: [4.8, 4.9, 4.7, 4.8, 4.1],
+            borderColor: '#1e3a8a',
+            backgroundColor: 'rgba(30, 58, 138, 0.18)',
+            borderWidth: 2.5,
+            pointRadius: 4
+          },
+          {
+            label: '엔비디아 (NVDA)',
+            data: [4.9, 4.8, 4.5, 4.4, 3.6],
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5, 150, 105, 0.12)',
+            borderWidth: 2,
+            pointRadius: 3.5
+          },
+          {
+            label: '마벨 (MRVL)',
+            data: [3.7, 3.6, 3.1, 2.0, 3.5],
+            borderColor: '#d97706',
+            backgroundColor: 'rgba(217, 119, 6, 0.10)',
+            borderWidth: 2,
+            borderDash: [4, 3],
+            pointRadius: 3.5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 0,
+            max: 5,
+            ticks: { stepSize: 1, font: { size: 10 }, backdropColor: 'transparent' },
+            pointLabels: { font: { size: 12, weight: '700' }, color: '#1e293b' },
+            grid: { color: '#cbd5e1' },
+            angleLines: { color: '#cbd5e1' }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12, font: { size: 12, weight: '600' } } }
+        }
+      }
+    });
+
+    // 8. Peer Operating Margins Comparison
+    new Chart(document.getElementById('chartPeerMargins'), {
+      type: 'bar',
+      data: {
+        labels: [
+          '엔비디아 (NVDA)',
+          '브로드컴 (AVGO)',
+          '아리스타 (ANET)',
+          '마벨 (MRVL)',
+          '시스코 (CSCO)',
+          '뉴타닉스 (NTNX)',
+          '퀄컴 (QCOM)',
+          'AMD (AMD)',
+          '스카이웍스 (SWKS)'
+        ],
+        datasets: [
+          {
+            label: 'GAAP 영업이익률 (%)',
+            data: [65.0, 51.4, 44.0, 17.0, 30.2, 10.5, 18.0, 18.0, 5.5],
+            backgroundColor: '#1e3a8a',
+            borderRadius: 3
+          },
+          {
+            label: 'Non-GAAP 영업이익률 (%)',
+            data: [70.0, 67.0, 49.0, 39.0, 34.8, 27.0, 26.0, 24.0, 21.5],
+            backgroundColor: '#0284c7',
+            borderRadius: 3
+          }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 80,
+            grid: { color: '#e2e8f0' },
+            ticks: { callback: v => v + '%' }
+          },
+          y: { grid: { display: false }, ticks: { font: { size: 12, weight: '600' } } }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, font: { size: 12, weight: '600' } } },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toFixed(1)}%` }
+          }
+        }
+      }
+    });
+
+    // Interactive XPU Memo Tooltip (auto-wraps every visible XPU text node in HTML & SVG)
+    (function initXpuMemoTooltip() {
+      const XPU_MEMO_TEXT = 'XPU는 ‘X(어떤 것이든 들어갈 수 있는 변수) + PU(Processing Unit, 연산 장치)’의 줄임말입니다';
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TITLE', 'OPTION', 'TEXTAREA', 'NOSCRIPT']);
+      const XPU_REGEX = /(?<![A-Za-z])XPU(?![A-Za-z])/gi;
+
+      // Create floating memo tooltip element
+      const tip = document.createElement('div');
+      tip.id = 'xpu-memo-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      const tipTitle = document.createElement('span');
+      tipTitle.className = 'memo-title';
+      tipTitle.textContent = '용어 메모 · XPU';
+      const tipBody = document.createElement('span');
+      tipBody.textContent = XPU_MEMO_TEXT;
+      tip.appendChild(tipTitle);
+      tip.appendChild(tipBody);
+      document.body.appendChild(tip);
+
+      // Collect matching text nodes safely without touching attributes/scripts
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentNode;
+          if (!parent || SKIP_TAGS.has(parent.nodeName.toUpperCase())) return NodeFilter.FILTER_REJECT;
+          if (parent.closest && parent.closest('#xpu-memo-tooltip, .xpu-term')) return NodeFilter.FILTER_REJECT;
+          XPU_REGEX.lastIndex = 0;
+          return XPU_REGEX.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+
+      const targets = [];
+      let current;
+      while ((current = walker.nextNode())) targets.push(current);
+
+      targets.forEach(textNode => {
+        const text = textNode.nodeValue;
+        const parent = textNode.parentNode;
+        const isSvg = parent.namespaceURI === SVG_NS;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        XPU_REGEX.lastIndex = 0;
+        let match;
+        while ((match = XPU_REGEX.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const el = isSvg
+            ? document.createElementNS(SVG_NS, 'tspan')
+            : document.createElement('span');
+          el.setAttribute('class', 'xpu-term');
+          if (!isSvg) {
+            el.setAttribute('tabindex', '0');
+          }
+          el.setAttribute('aria-describedby', 'xpu-memo-tooltip');
+          el.textContent = match[0];
+          frag.appendChild(el);
+          lastIdx = match.index + match[0].length;
+        }
+        if (lastIdx < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+        parent.replaceChild(frag, textNode);
+      });
+
+      function positionTip(clientX, clientY) {
+        const pad = 14;
+        const rect = tip.getBoundingClientRect();
+        let left = clientX + pad;
+        let top = clientY - rect.height - pad;
+        if (left + rect.width + 12 > window.innerWidth) {
+          left = window.innerWidth - rect.width - 12;
+        }
+        if (left < 12) left = 12;
+        if (top < 12) {
+          top = clientY + pad + 6;
+        }
+        if (top + rect.height + 12 > window.innerHeight) {
+          top = window.innerHeight - rect.height - 12;
+        }
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+
+      document.addEventListener('mouseover', e => {
+        const term = e.target && e.target.closest ? e.target.closest('.xpu-term') : null;
+        if (!term) return;
+        tip.classList.add('visible');
+        positionTip(e.clientX, e.clientY);
+      });
+
+      document.addEventListener('mousemove', e => {
+        if (!tip.classList.contains('visible')) return;
+        positionTip(e.clientX, e.clientY);
+      });
+
+      document.addEventListener('mouseout', e => {
+        const term = e.target && e.target.closest ? e.target.closest('.xpu-term') : null;
+        if (!term) return;
+        tip.classList.remove('visible');
+      });
+
+      document.addEventListener('focusin', e => {
+        const term = e.target && e.target.closest ? e.target.closest('.xpu-term') : null;
+        if (!term) return;
+        const r = term.getBoundingClientRect();
+        tip.classList.add('visible');
+        positionTip(r.left + r.width / 2, r.top);
+      });
+
+      document.addEventListener('focusout', e => {
+        const term = e.target && e.target.closest ? e.target.closest('.xpu-term') : null;
+        if (!term) return;
+        tip.classList.remove('visible');
+      });
+    })();
+  </script>
+</body>
+</html>
